@@ -92,6 +92,7 @@ jobs:
     # Releases and manual dispatches run desktop-build directly instead of compiling Rust twice.
     if: >-
       needs.test.outputs.desktop == 'true' &&
+      inputs.release_ref == '' &&
       github.event_name != 'workflow_call' &&
       github.event_name != 'workflow_dispatch'
     strategy:
@@ -137,7 +138,10 @@ jobs:
   desktop-build:
     name: Installers
     # Starts immediately in parallel with test on release runs or manual dispatches.
-    if: github.event_name == 'workflow_call' || github.event_name == 'workflow_dispatch'
+    if: >-
+      inputs.release_ref != '' ||
+      github.event_name == 'workflow_call' ||
+      github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:

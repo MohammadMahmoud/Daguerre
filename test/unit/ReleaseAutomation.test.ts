@@ -16,7 +16,7 @@ const temporary: string[] = [];
 function cleanGitEnv(): NodeJS.ProcessEnv {
   const env = { ...process.env };
   for (const key of Object.keys(env)) {
-    if (key.startsWith('GIT_')) delete env[key];
+    if (key.startsWith('GIT_') || key.startsWith('GITHUB_REF')) delete env[key];
   }
   return env;
 }
@@ -312,4 +312,11 @@ test('release and CI workflows never use bot commits and guard duplicate release
   expect(ciYml).toContain(
     "!startsWith(github.event.head_commit.message, 'chore(release): ')",
   );
+  const desktopCheck = ciYml.slice(
+    ciYml.indexOf('  desktop-check:'),
+    ciYml.indexOf('  desktop-build:'),
+  );
+  const desktopBuild = ciYml.slice(ciYml.indexOf('  desktop-build:'));
+  expect(desktopCheck).toContain("inputs.release_ref == ''");
+  expect(desktopBuild).toContain("inputs.release_ref != ''");
 });

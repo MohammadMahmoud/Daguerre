@@ -2,7 +2,7 @@
 
 ## Corpus Check
 
-- 136 files · ~111,705 words
+- 136 files · ~111,739 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 35 file(s) not represented in the graph (top: .toml 24, (none) 7, .plist 1)
 
@@ -14,7 +14,7 @@
 
 ## Graph Freshness
 
-- Built from commit: `aab56638`
+- Built from commit: `ea4b2a20`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -130,14 +130,14 @@
 
 - `Live Text OCR & Searchable PDF` --implements--> `OcrService` [INFERRED]
   README.md → src/lib/OcrService.ts
-- `Capture Engine` --implements--> `CapturePage()` [INFERRED]
-  README.md → src/desktop/CapturePage.tsx
-- `Desktop Capture Screenshot` --references--> `CapturePage()` [INFERRED]
-  store/desktop/1-capture.png → src/desktop/CapturePage.tsx
 - `Annotation Suite` --implements--> `bounds()` [INFERRED]
   README.md → src/editor/Draw.ts
 - `Annotation Screenshot` --references--> `bounds()` [INFERRED]
   store/screenshots/1-annotate.png → src/editor/Draw.ts
+- `Capture Engine` --implements--> `CapturePage()` [INFERRED]
+  README.md → src/desktop/CapturePage.tsx
+- `Desktop Capture Screenshot` --references--> `CapturePage()` [INFERRED]
+  store/desktop/1-capture.png → src/desktop/CapturePage.tsx
 
 ## Import Cycles
 
@@ -535,7 +535,7 @@ Nodes (3): applyEditorGlass(), loadBlend(), watchEditorGlass()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Architecture Map` connect `Interactive Editor Canvas` to `Interactive Editor Canvas`?**
-  _High betweenness centrality (0.231) - this node is a cross-community bridge._
+  _High betweenness centrality (0.175) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Editor()` (e.g. with `print()` and `redo()`) actually correct?**
   _`Editor()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Region`, `Window`, `daguerre` to the rest of the system?**
@@ -543,7 +543,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `DocumentImport.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.11182795698924732 - nodes in this community are weakly interconnected._
 - **Why does `Compressed` connect `Interactive Editor Canvas` to `Popup.tsx`?**
-  _High betweenness centrality (0.132) - this node is a cross-community bridge._
+  _High betweenness centrality (0.102) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Home()` (e.g. with `loadThemeBlend()` and `loadShortcuts()`) actually correct?**
   _`Home()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Product Promo Assets` be split into smaller, more focused modules?**

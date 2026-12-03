@@ -12,7 +12,7 @@ New releases synchronize the desktop app and browser extension under one `vX.Y.Z
 
 ### Fixed
 
-- Both: allowed reusable `workflow_call` builds in `ci.yml` to run on `chore(release):` commits when triggered by tag-based Release CI.
+- Both: allowed reusable `workflow_call` builds in `ci.yml` to run on `chore(release):` commits and build desktop installers (`desktop-build`) on tag-triggered Release CI.
 
 ### Changed
 
