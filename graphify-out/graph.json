@@ -14200,7 +14200,7 @@
       "source_file": "src-tauri/Cargo.toml",
       "source_location": "L1",
       "type": "package",
-      "version": "1.1.3"
+      "version": "1.1.4"
     },
     {
       "id": "store_icon_png",
@@ -48165,5 +48165,5 @@
       "source_file": "README.md"
     }
   ],
-  "built_at_commit": "ea4b2a20193353d8c242343958f345383bcf21fb"
+  "built_at_commit": "b63dc37a2ad355a061bd91b67f7aa0a0652ca2f3"
 }
