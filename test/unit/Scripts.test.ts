@@ -104,6 +104,17 @@ describe('release notes', () => {
     const ci = readFileSync('.github/workflows/ci.yml', 'utf8');
     expect(ci).not.toContain('ubuntu-22.04');
     expect(ci).toContain('libgbm-dev');
+    const extManifest = JSON.parse(
+      readFileSync('public/manifest.json', 'utf8'),
+    );
+    expect(extManifest.name.length).toBeGreaterThan(0);
+    expect(extManifest.name.length).toBeLessThanOrEqual(75);
+    expect(extManifest.short_name.length).toBeLessThanOrEqual(12);
+    expect(extManifest.description.length).toBeGreaterThan(0);
+    expect(extManifest.description.length).toBeLessThanOrEqual(132);
+    expect(extManifest.homepage_url).toBe(
+      'https://mohammadmahmoud.github.io/Daguerre/',
+    );
   });
 });
 

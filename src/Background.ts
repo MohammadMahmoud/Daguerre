@@ -297,15 +297,20 @@ async function captureFullPage(tab: chrome.tabs.Tab, area?: Area) {
   let canvas: OffscreenCanvas | undefined;
   let ctx: OffscreenCanvasRenderingContext2D | undefined;
   let scale = 1;
-  let step = page.viewHeight;
+  let step = area?.container
+    ? Math.max(1, area.container.height)
+    : page.viewHeight;
   const from = area?.y ?? 0;
   let to = area ? area.y + area.h : page.height;
+  let prevScroll: number | undefined;
   try {
     for (let y = from; y < to; y += step) {
+      const cTop = area?.container?.top ?? 0;
+      const desiredY = area?.container ? Math.max(0, y - cTop) : y;
       const [{ result: top }] = await chrome.scripting.executeScript({
         target,
         func: scrollPage,
-        args: [y, y > from, area?.scrollX ?? 0],
+        args: [desiredY, y > from, area?.scrollX ?? 0],
       });
       const total = Math.max(1, Math.ceil((to - from) / step));
       await report(
@@ -317,7 +322,9 @@ async function captureFullPage(tab: chrome.tabs.Tab, area?: Area) {
       if (!canvas || !ctx) {
         scale = bmp.width / page.viewWidth;
         // The captured frame can be shorter than innerHeight (e.g. emulated viewports).
-        step = Math.min(step, Math.floor(bmp.height / scale));
+        if (!area?.container) {
+          step = Math.min(step, Math.floor(bmp.height / scale));
+        }
         const width = Math.max(1, Math.round((area?.w ?? page.width) * scale));
         // ponytail: very long pages are cut at the canvas limit; tiling into several images would lift it.
         to = Math.min(
@@ -330,12 +337,37 @@ async function captureFullPage(tab: chrome.tabs.Tab, area?: Area) {
         );
         ctx = canvas.getContext('2d')!;
       }
-      ctx.drawImage(
-        bmp,
-        -Math.round((area?.x ?? 0) * scale),
-        Math.round(((top ?? y) - from) * scale),
-      );
-      bmp.close();
+      if (area?.container) {
+        const s = top ?? desiredY;
+        const sliceFrom = Math.max(from, cTop + s);
+        const sliceTo = Math.min(to, cTop + step + s);
+        if (sliceTo > sliceFrom) {
+          const sh = Math.max(1, Math.round((sliceTo - sliceFrom) * scale));
+          ctx.drawImage(
+            bmp,
+            Math.round(area.x * scale),
+            Math.round((sliceFrom - s) * scale),
+            canvas.width,
+            sh,
+            0,
+            Math.round((sliceFrom - from) * scale),
+            canvas.width,
+            sh,
+          );
+        }
+        bmp.close();
+        if (sliceTo >= to || (prevScroll !== undefined && s === prevScroll)) {
+          break;
+        }
+        prevScroll = s;
+      } else {
+        ctx.drawImage(
+          bmp,
+          -Math.round((area?.x ?? 0) * scale),
+          Math.round(((top ?? y) - from) * scale),
+        );
+        bmp.close();
+      }
     }
   } finally {
     await chrome.scripting
@@ -345,8 +377,15 @@ async function captureFullPage(tab: chrome.tabs.Tab, area?: Area) {
   return canvas!.convertToBlob({ type: 'image/png' });
 }
 
-/** Selection in viewport x and document y (CSS px), plus the scroll position when it ended. */
-type Area = { x: number; y: number; w: number; h: number; scrollX: number };
+/** Selection in viewport x and document/container y (CSS px), plus the scroll position when it ended. */
+type Area = {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  scrollX: number;
+  container?: { top: number; height: number; scrollHeight: number };
+};
 
 async function captureSelection(tab: chrome.tabs.Tab) {
   const [{ result: area }] = await chrome.scripting.executeScript({
@@ -354,10 +393,13 @@ async function captureSelection(tab: chrome.tabs.Tab) {
     func: selectRegion,
   });
   if (!area) return null;
+  const cTop = area.container?.top ?? 0;
+  const cBottom = area.container
+    ? cTop + area.container.height
+    : area.viewHeight;
   const top = area.y - area.scrollY;
-  // Taller than what's on screen: scroll and stitch just that region.
-  if (top < 0 || top + area.h > area.viewHeight)
-    return captureFullPage(tab, area);
+  // Taller than what's on screen (or container viewport): scroll and stitch just that region.
+  if (top < cTop || top + area.h > cBottom) return captureFullPage(tab, area);
   const bmp = await createImageBitmap(await grab(tab.windowId));
   const s = bmp.width / area.viewWidth;
   const canvas = new OffscreenCanvas(
@@ -455,19 +497,29 @@ declare global {
       hidden: [HTMLElement, string, string][];
       hid: boolean;
       style: HTMLStyleElement;
+      container?: HTMLElement;
+      containerBehavior?: string;
     };
+    __daguerreScrollTarget?: HTMLElement;
   }
 }
 
 function preparePage(hideScrollbar: boolean) {
+  const container = window.__daguerreScrollTarget;
   const style = document.createElement('style');
   style.textContent = `html{scroll-behavior:auto!important${hideScrollbar ? ';scrollbar-width:none!important' : ''}}`;
   document.documentElement.append(style);
+  const containerBehavior = container?.style.scrollBehavior;
+  if (container) container.style.scrollBehavior = 'auto';
   window.__daguerre = {
-    scroll: [scrollX, scrollY],
+    scroll: container
+      ? [container.scrollLeft, container.scrollTop]
+      : [scrollX, scrollY],
     hidden: [],
     hid: false,
     style,
+    container,
+    containerBehavior,
   };
   const root = document.scrollingElement ?? document.documentElement;
   return {
@@ -480,11 +532,15 @@ function preparePage(hideScrollbar: boolean) {
 
 async function scrollPage(y: number, hideFixed: boolean, x: number) {
   const state = window.__daguerre!;
+  const container = state.container;
   if (hideFixed && !state.hid) {
     // ponytail: hides every fixed/sticky element after the first frame so headers don't repeat;
     // sticky elements inside content are hidden too.
     state.hid = true;
-    for (const el of document.querySelectorAll<HTMLElement>('body *')) {
+    const scope = container
+      ? container.querySelectorAll<HTMLElement>('*')
+      : document.querySelectorAll<HTMLElement>('body *');
+    for (const el of scope) {
       const pos = getComputedStyle(el).position;
       if (pos !== 'fixed' && pos !== 'sticky') continue;
       state.hidden.push([
@@ -495,25 +551,38 @@ async function scrollPage(y: number, hideFixed: boolean, x: number) {
       el.style.setProperty('visibility', 'hidden', 'important');
     }
   }
-  window.scrollTo(x, y);
+  if (container) {
+    container.scrollLeft = x;
+    container.scrollTop = y;
+  } else {
+    window.scrollTo(x, y);
+  }
   await new Promise((r) => setTimeout(r, 150));
   await new Promise((r) =>
     requestAnimationFrame(() => requestAnimationFrame(r)),
   );
-  return scrollY;
+  return container ? container.scrollTop : scrollY;
 }
 
 function restorePage() {
   const state = window.__daguerre;
+  delete window.__daguerreScrollTarget;
   if (!state) return;
   for (const [el, value, priority] of state.hidden)
     el.style.setProperty('visibility', value, priority);
-  window.scrollTo(...state.scroll);
+  if (state.container) {
+    state.container.scrollLeft = state.scroll[0];
+    state.container.scrollTop = state.scroll[1];
+    state.container.style.scrollBehavior = state.containerBehavior ?? '';
+  } else {
+    window.scrollTo(...state.scroll);
+  }
   state.style.remove();
   delete window.__daguerre;
 }
 
 function selectRegion() {
+  delete window.__daguerreScrollTarget;
   return new Promise<{
     x: number;
     y: number;
@@ -523,6 +592,7 @@ function selectRegion() {
     viewHeight: number;
     scrollX: number;
     scrollY: number;
+    container?: { top: number; height: number; scrollHeight: number };
   } | null>((resolve) => {
     document.getElementById('daguerre-select')?.remove();
     const host = document.createElement('div');
@@ -541,22 +611,55 @@ function selectRegion() {
     const box = root.querySelector<HTMLElement>('.box')!;
     const size = root.querySelector<HTMLElement>('.size')!;
     const hint = root.querySelector<HTMLElement>('.hint')!;
-    // x is viewport-relative, y is document-relative so the area can grow while the page scrolls.
+    // x is viewport-relative, y is document- or container-relative so the area can grow while scrolling.
     let start: { x: number; y: number } | null = null;
     let pointer = { x: 0, y: 0 };
     let rect = { x: 0, y: 0, w: 0, h: 0 };
     let raf = 0;
+    let container: HTMLElement | null = null;
+    let bounds = { top: 0, bottom: innerHeight };
+
+    const findScrollContainer = (x: number, y: number): HTMLElement | null => {
+      if (typeof document.elementFromPoint !== 'function') return null;
+      host.style.pointerEvents = 'none';
+      let el = document.elementFromPoint(x, y) as HTMLElement | null;
+      host.style.pointerEvents = '';
+      const rootEl = document.scrollingElement;
+      while (
+        el &&
+        el !== document.documentElement &&
+        el !== document.body &&
+        el !== rootEl
+      ) {
+        const overflowY = getComputedStyle(el).overflowY;
+        if (
+          (overflowY === 'auto' ||
+            overflowY === 'scroll' ||
+            overflowY === 'overlay') &&
+          el.scrollHeight > el.clientHeight + 1 &&
+          el.clientHeight > 0
+        ) {
+          const r = el.getBoundingClientRect();
+          if (Math.min(innerHeight, r.bottom) > Math.max(0, r.top)) return el;
+        }
+        el = el.parentElement;
+      }
+      return null;
+    };
+
+    const getScrollY = () => (container ? container.scrollTop : scrollY);
 
     const draw = () => {
       if (!start) return;
-      const y = pointer.y + scrollY;
+      const sy = getScrollY();
+      const y = pointer.y + sy;
       rect = {
         x: Math.min(start.x, pointer.x),
         y: Math.min(start.y, y),
         w: Math.abs(pointer.x - start.x),
         h: Math.abs(y - start.y),
       };
-      const top = rect.y - scrollY;
+      const top = rect.y - sy;
       shade.style.display = 'none';
       hint.style.display = 'none';
       box.style.display = 'block';
@@ -573,27 +676,38 @@ function selectRegion() {
     const autoScroll = () => {
       raf = 0;
       if (!start) return;
-      const edge = 48;
+      const edge = Math.min(48, (bounds.bottom - bounds.top) / 3);
       const over =
-        pointer.y < edge
-          ? pointer.y - edge
-          : pointer.y > innerHeight - edge
-            ? pointer.y - (innerHeight - edge)
+        pointer.y < bounds.top + edge
+          ? pointer.y - (bounds.top + edge)
+          : pointer.y > bounds.bottom - edge
+            ? pointer.y - (bounds.bottom - edge)
             : 0;
       if (!over) return;
-      scrollBy({
-        top: Math.max(-40, Math.min(40, over * 0.8)),
-        behavior: 'instant',
-      });
+      const delta = Math.max(-40, Math.min(40, over * 0.8));
+      if (container) {
+        container.scrollTop += delta;
+      } else {
+        scrollBy({ top: delta, behavior: 'instant' });
+      }
       draw();
       raf = requestAnimationFrame(autoScroll);
     };
     const onScroll = () => draw();
+    const clearContainer = () => {
+      container?.removeEventListener('scroll', onScroll);
+      container = null;
+      bounds = { top: 0, bottom: innerHeight };
+    };
 
     const finish = (result: typeof rect | null) => {
       cancelAnimationFrame(raf);
       removeEventListener('keydown', onKey, true);
       removeEventListener('scroll', onScroll);
+      const activeContainer = container;
+      const activeBounds = bounds;
+      clearContainer();
+      if (!result) delete window.__daguerreScrollTarget;
       host.remove();
       // Wait for the overlay to disappear from the next painted frame before capturing.
       requestAnimationFrame(() =>
@@ -603,8 +717,15 @@ function selectRegion() {
               ...result,
               viewWidth: innerWidth,
               viewHeight: innerHeight,
-              scrollX,
-              scrollY,
+              scrollX: activeContainer ? activeContainer.scrollLeft : scrollX,
+              scrollY: activeContainer ? activeContainer.scrollTop : scrollY,
+              container: activeContainer
+                ? {
+                    top: activeBounds.top,
+                    height: activeBounds.bottom - activeBounds.top,
+                    scrollHeight: activeContainer.scrollHeight,
+                  }
+                : undefined,
             },
           ),
         ),
@@ -619,22 +740,51 @@ function selectRegion() {
     host.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       host.setPointerCapture(e.pointerId);
-      pointer = { x: e.clientX, y: e.clientY };
-      start = { x: e.clientX, y: e.clientY + scrollY };
+      clearContainer();
+      container = findScrollContainer(e.clientX, e.clientY);
+      if (container) {
+        const r = container.getBoundingClientRect();
+        bounds = {
+          top: Math.max(0, r.top),
+          bottom: Math.min(innerHeight, r.bottom),
+        };
+        container.addEventListener('scroll', onScroll, { passive: true });
+      }
+      pointer = {
+        x: Math.min(Math.max(e.clientX, 0), innerWidth),
+        y: Math.min(Math.max(e.clientY, bounds.top), bounds.bottom),
+      };
+      start = { x: pointer.x, y: pointer.y + getScrollY() };
     });
     host.addEventListener('pointermove', (e) => {
       if (!start) return;
       pointer = {
         x: Math.min(Math.max(e.clientX, 0), innerWidth),
-        y: Math.min(Math.max(e.clientY, 0), innerHeight),
+        y: Math.min(Math.max(e.clientY, bounds.top), bounds.bottom),
       };
       draw();
       if (!raf) raf = requestAnimationFrame(autoScroll);
     });
+    host.addEventListener(
+      'wheel',
+      (e) => {
+        const target = container ?? findScrollContainer(e.clientX, e.clientY);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollTop += e.deltaY;
+        target.scrollLeft += e.deltaX;
+        draw();
+      },
+      { passive: false },
+    );
     host.addEventListener('pointerup', () => {
       if (!start) return;
       start = null;
-      if (rect.w >= 4 && rect.h >= 4) return finish(rect);
+      if (rect.w >= 4 && rect.h >= 4) {
+        if (container) window.__daguerreScrollTarget = container;
+        return finish(rect);
+      }
+      clearContainer();
       shade.style.display = '';
       hint.style.display = '';
       box.style.display = 'none';

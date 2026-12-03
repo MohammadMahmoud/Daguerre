@@ -4,6 +4,20 @@ All notable changes to Daguerre are listed here. The format follows [Keep a Chan
 
 New releases synchronize the desktop app and browser extension under one `vX.Y.Z` tag. `pnpm publish:release` turns the `## [Unreleased]` section below into `## [vX.Y.Z] - YYYY-MM-DD` (or generates Added, Fixed and Changed entries from commit messages), bumps version files locally as you, commits and tags `vX.Y.Z`, and pushes atomically to trigger Release CI, which uses that changelog section verbatim as the GitHub Release body. Earlier product-specific Desktop and Extension sections remain unchanged as historical records.
 
+## [Unreleased]
+
+### Added
+
+- Extension: **Select area** now detects inner scrollable containers (`overflow-y: auto | scroll`, such as chat rooms, drawers, and split panes), auto-scrolls when dragging to the container's edges or scrolling with a mouse wheel/trackpad, hides sticky headers inside the container after the first frame, and stitches slices cleanly without surrounding page bars.
+
+### Fixed
+
+- Both: allowed reusable `workflow_call` builds in `ci.yml` to run on `chore(release):` commits when triggered by tag-based Release CI.
+
+### Changed
+
+- Extension: updated Chrome Web Store title, summary description, toolbar tooltip, and verified `homepage_url` in `manifest.json`, enforced CWS metadata character limits during extension packaging, and aligned canonical URLs, Open Graph/Twitter cards, and `SoftwareApplication` structured data on the showcase site.
+
 ## [v1.1.3] - 2026-11-27
 
 ### Fixed

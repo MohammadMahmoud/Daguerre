@@ -461,6 +461,133 @@ describe('selection', () => {
       }),
     ]);
   });
+
+  test('scrolls and stitches an inner scrollable container when dragging to its edge', async () => {
+    document.body.innerHTML = `
+      <header style="position: fixed">Top bar</header>
+      <div id="chat" style="overflow-y: auto">
+        <div id="sticky-date" style="position: sticky; visibility: visible">Heute</div>
+        <div id="msg">Message</div>
+      </div>
+    `;
+    const chat = document.getElementById('chat')!;
+    const msg = document.getElementById('msg')!;
+    Object.defineProperty(chat, 'clientHeight', {
+      configurable: true,
+      value: 400,
+    });
+    Object.defineProperty(chat, 'scrollHeight', {
+      configurable: true,
+      value: 1200,
+    });
+    chat.getBoundingClientRect = () =>
+      ({
+        top: 100,
+        bottom: 500,
+        left: 50,
+        right: 650,
+        width: 600,
+        height: 400,
+      }) as DOMRect;
+    let chatTop = 40;
+    Object.defineProperty(chat, 'scrollTop', {
+      configurable: true,
+      get: () => chatTop,
+      set: (v: number) => {
+        chatTop = Math.max(0, Math.min(800, v));
+      },
+    });
+    const origElemFromPoint = document.elementFromPoint;
+    document.elementFromPoint = vi.fn(() => msg);
+    try {
+      chrome.tabs.get.mockResolvedValue(page());
+      await send({ type: 'capture', mode: 'selection', tabId: 7 });
+      await settle(() => !!overlay());
+      pointer(overlay(), 'pointerdown', 100, 150);
+      pointer(overlay(), 'pointermove', 500, 495); // near container bottom edge (500)
+      await vi.advanceTimersByTimeAsync(400);
+      chat.dispatchEvent(new Event('scroll'));
+      const scrolled = chat.scrollTop;
+      expect(scrolled).toBeGreaterThan(100);
+      pointer(overlay(), 'pointermove', 500, 500);
+      pointer(overlay(), 'pointerup', 500, 500);
+      await settle();
+      expect(document.querySelector('header')!.style.visibility).toBe('');
+      expect(document.getElementById('sticky-date')!.style.visibility).toBe(
+        'visible',
+      );
+      expect(chat.scrollTop).toBe(scrolled);
+      expect(await shots()).toEqual([
+        expect.objectContaining({
+          mode: 'selection',
+          width: 400,
+          height: Math.round(500 + scrolled - (150 + 40)),
+        }),
+      ]);
+    } finally {
+      document.elementFromPoint = origElemFromPoint;
+    }
+  });
+
+  test('forwards wheel events to an inner scrollable container while selecting', async () => {
+    document.body.innerHTML =
+      '<div id="chat" style="overflow-y: scroll"><div id="msg">Hi</div></div>';
+    const chat = document.getElementById('chat')!;
+    const msg = document.getElementById('msg')!;
+    Object.defineProperty(chat, 'clientHeight', {
+      configurable: true,
+      value: 300,
+    });
+    Object.defineProperty(chat, 'scrollHeight', {
+      configurable: true,
+      value: 900,
+    });
+    chat.getBoundingClientRect = () =>
+      ({
+        top: 100,
+        bottom: 400,
+        left: 0,
+        right: 500,
+        width: 500,
+        height: 300,
+      }) as DOMRect;
+    let chatTop = 0;
+    Object.defineProperty(chat, 'scrollTop', {
+      configurable: true,
+      get: () => chatTop,
+      set: (v: number) => {
+        chatTop = Math.max(0, Math.min(600, v));
+      },
+    });
+    const origElemFromPoint = document.elementFromPoint;
+    document.elementFromPoint = vi.fn(() => msg);
+    try {
+      chrome.tabs.get.mockResolvedValue(page());
+      await send({ type: 'capture', mode: 'selection', tabId: 7 });
+      await settle(() => !!overlay());
+      pointer(overlay(), 'pointerdown', 50, 120);
+      overlay().dispatchEvent(
+        new WheelEvent('wheel', {
+          deltaY: 250,
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+      expect(chat.scrollTop).toBe(250);
+      pointer(overlay(), 'pointermove', 350, 380);
+      pointer(overlay(), 'pointerup', 350, 380);
+      await settle();
+      expect(await shots()).toEqual([
+        expect.objectContaining({
+          mode: 'selection',
+          width: 300,
+          height: 380 + 250 - 120,
+        }),
+      ]);
+    } finally {
+      document.elementFromPoint = origElemFromPoint;
+    }
+  });
 });
 
 describe('all tabs', () => {

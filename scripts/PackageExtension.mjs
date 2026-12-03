@@ -88,6 +88,24 @@ export function verifyExtension(directory = 'dist') {
     !/^\d+\.\d+\.\d+$/.test(manifest.version)
   )
     throw new Error('Invalid extension manifest version');
+  if (
+    typeof manifest.name !== 'string' ||
+    !manifest.name.trim() ||
+    manifest.name.length > 75
+  )
+    throw new Error('Extension manifest name must be 1–75 characters');
+  if (
+    typeof manifest.short_name !== 'string' ||
+    !manifest.short_name.trim() ||
+    manifest.short_name.length > 12
+  )
+    throw new Error('Extension manifest short_name must be 1–12 characters');
+  if (
+    typeof manifest.description !== 'string' ||
+    !manifest.description.trim() ||
+    manifest.description.length > 132
+  )
+    throw new Error('Extension manifest description must be 1–132 characters');
   for (const file of [
     manifest.background?.service_worker,
     manifest.action?.default_popup,
@@ -110,7 +128,11 @@ export function verifyExtension(directory = 'dist') {
       );
   }
   const source = JSON.parse(readFileSync('public/manifest.json', 'utf8'));
-  if (manifest.version !== source.version)
+  if (
+    manifest.version !== source.version ||
+    manifest.name !== source.name ||
+    manifest.description !== source.description
+  )
     throw new Error('Built extension manifest is stale');
   if (!readdirSync(`${directory}/assets`).length)
     throw new Error('Extension assets are empty');
