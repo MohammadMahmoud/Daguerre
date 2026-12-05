@@ -2,7 +2,7 @@
 
 ## Corpus Check
 
-- 136 files · ~112,461 words
+- 136 files · ~112,463 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 35 file(s) not represented in the graph (top: .toml 24, (none) 7, .plist 1)
 
@@ -14,7 +14,7 @@
 
 ## Graph Freshness
 
-- Built from commit: `1e279455`
+- Built from commit: `4edeedd1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -123,8 +123,8 @@
 3. `react` - 36 edges
 4. `Home()` - 35 edges
 5. `scripts` - 27 edges
-6. `History()` - 25 edges
-7. `remotion` - 25 edges
+6. `remotion` - 25 edges
+7. `History()` - 25 edges
 8. `THEME` - 21 edges
 9. `with` - 21 edges
 10. `addShot()` - 20 edges
@@ -549,7 +549,7 @@ Nodes (3): CGPreflightScreenCaptureAccess(), CGRequestScreenCaptureAccess(), scr
 
 ## Knowledge Gaps
 
-- **26 isolated node(s):** `Region`, `Window`, `daguerre`, `Live Text OCR & Searchable PDF`, `Full Page Capture Screenshot` (+21 more)
+- **26 isolated node(s):** `daguerre`, `Region`, `Window`, `Extension App Icon 128px`, `Live Text OCR & Searchable PDF` (+21 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 498 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -558,15 +558,15 @@ Nodes (3): CGPreflightScreenCaptureAccess(), CGRequestScreenCaptureAccess(), scr
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Architecture Map` connect `Interactive Editor Canvas` to `Interactive Editor Canvas`?**
-  _High betweenness centrality (0.201) - this node is a cross-community bridge._
+  _High betweenness centrality (0.206) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Editor()` (e.g. with `print()` and `redo()`) actually correct?**
   _`Editor()` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Region`, `Window`, `daguerre` to the rest of the system?**
+- **What connects `daguerre`, `Region`, `Window` to the rest of the system?**
   _26 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `DocumentImport.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.12315270935960591 - nodes in this community are weakly interconnected._
 - **Why does `Compressed` connect `Interactive Editor Canvas` to `Editor.tsx`?**
-  _High betweenness centrality (0.121) - this node is a cross-community bridge._
+  _High betweenness centrality (0.120) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Home()` (e.g. with `loadThemeBlend()` and `loadShortcuts()`) actually correct?**
   _`Home()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Product Promo Assets` be split into smaller, more focused modules?**
