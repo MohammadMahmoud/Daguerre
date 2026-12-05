@@ -240,7 +240,7 @@
       "file_type": "code",
       "norm_label": "area",
       "source_file": "src/Background.ts",
-      "source_location": "L381"
+      "source_location": "L409"
     },
     {
       "id": "src_background_window",
@@ -253,7 +253,20 @@
       "file_type": "code",
       "norm_label": "window",
       "source_file": "src/Background.ts",
-      "source_location": "L494"
+      "source_location": "L544"
+    },
+    {
+      "id": "src_lib_db_progress",
+      "label": "Progress",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "Extension Background Capture",
+      "file_type": "code",
+      "norm_label": "progress",
+      "source_file": "src/lib/Db.ts",
+      "source_location": "L5"
     },
     {
       "id": "src_desktop_settingspage_trayicon",
@@ -267,32 +280,6 @@
       "norm_label": "trayicon",
       "source_file": "src/desktop/SettingsPage.tsx",
       "source_location": "L14"
-    },
-    {
-      "id": "src_desktop_updater_updater",
-      "label": "Updater",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Desktop Settings and Shortcuts",
-      "file_type": "code",
-      "norm_label": "updater",
-      "source_file": "src/desktop/Updater.ts",
-      "source_location": "L130"
-    },
-    {
-      "id": "src_desktop_updater_updatestate",
-      "label": "UpdateState",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Desktop Settings and Shortcuts",
-      "file_type": "code",
-      "norm_label": "updatestate",
-      "source_file": "src/desktop/Updater.ts",
-      "source_location": "L6"
     },
     {
       "id": "src_desktop_producttour_preview",
@@ -319,6 +306,19 @@
       "norm_label": "tourstep",
       "source_file": "src/desktop/ProductTour.tsx",
       "source_location": "L14"
+    },
+    {
+      "id": "src_desktop_shortcuts_shortcuts",
+      "label": "Shortcuts",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "Interactive Editor Canvas",
+      "file_type": "code",
+      "norm_label": "shortcuts",
+      "source_file": "src/desktop/Shortcuts.ts",
+      "source_location": "L4"
     },
     {
       "id": "src_editor_editortourstate",
@@ -399,84 +399,6 @@
       "source_location": "L44"
     },
     {
-      "id": "src_editor_drag",
-      "label": "Drag",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "drag",
-      "source_file": "src/Editor.tsx",
-      "source_location": "L72"
-    },
-    {
-      "id": "src_editor_textedit",
-      "label": "TextEdit",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "textedit",
-      "source_file": "src/Editor.tsx",
-      "source_location": "L82"
-    },
-    {
-      "id": "src_editor_tool",
-      "label": "Tool",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "tool",
-      "source_file": "src/Editor.tsx",
-      "source_location": "L65"
-    },
-    {
-      "id": "src_lib_db_capturemode",
-      "label": "CaptureMode",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "capturemode",
-      "source_file": "src/lib/Db.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_lib_db_shape",
-      "label": "Shape",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "shape",
-      "source_file": "src/lib/Db.ts",
-      "source_location": "L18"
-    },
-    {
-      "id": "src_lib_db_shot",
-      "label": "Shot",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "shot",
-      "source_file": "src/lib/Db.ts",
-      "source_location": "L42"
-    },
-    {
       "id": "src_ui_iconname",
       "label": "IconName",
       "_callable": true,
@@ -503,32 +425,6 @@
       "source_location": "L90"
     },
     {
-      "id": "test_chrome_chromemock",
-      "label": "ChromeMock",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 40,
-      "community_name": "test/Chrome.ts",
-      "file_type": "code",
-      "norm_label": "chromemock",
-      "source_file": "test/Chrome.ts",
-      "source_location": "L142"
-    },
-    {
-      "id": "test_chrome_listener",
-      "label": "Listener",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 40,
-      "community_name": "test/Chrome.ts",
-      "file_type": "code",
-      "norm_label": "listener",
-      "source_file": "test/Chrome.ts",
-      "source_location": "L3"
-    },
-    {
       "id": "test_setup_fakepointerevent",
       "label": "FakePointerEvent",
       "_callable": true,
@@ -542,13 +438,26 @@
       "source_location": "L54"
     },
     {
+      "id": "src_editor_drag",
+      "label": "Drag",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "drag",
+      "source_file": "src/Editor.tsx",
+      "source_location": "L72"
+    },
+    {
       "id": "src_editor_draw_handle",
       "label": "Handle",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
+      "community": 41,
+      "community_name": "Editor.tsx",
       "file_type": "code",
       "norm_label": "handle",
       "source_file": "src/editor/Draw.ts",
@@ -560,38 +469,51 @@
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
+      "community": 41,
+      "community_name": "Editor.tsx",
       "file_type": "code",
       "norm_label": "source",
       "source_file": "src/editor/Draw.ts",
       "source_location": "L3"
     },
     {
-      "id": "src_lib_db_edits",
-      "label": "Edits",
+      "id": "src_editor_textedit",
+      "label": "TextEdit",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
+      "community": 41,
+      "community_name": "Editor.tsx",
       "file_type": "code",
-      "norm_label": "edits",
-      "source_file": "src/lib/Db.ts",
-      "source_location": "L37"
+      "norm_label": "textedit",
+      "source_file": "src/Editor.tsx",
+      "source_location": "L82"
     },
     {
-      "id": "src_lib_db_progress",
-      "label": "Progress",
+      "id": "src_editor_tool",
+      "label": "Tool",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
+      "community": 41,
+      "community_name": "Editor.tsx",
       "file_type": "code",
-      "norm_label": "progress",
+      "norm_label": "tool",
+      "source_file": "src/Editor.tsx",
+      "source_location": "L65"
+    },
+    {
+      "id": "src_lib_db_shape",
+      "label": "Shape",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "shape",
       "source_file": "src/lib/Db.ts",
-      "source_location": "L5"
+      "source_location": "L18"
     },
     {
       "id": "src_desktop_theme_theme",
@@ -607,17 +529,95 @@
       "source_location": "L1"
     },
     {
-      "id": "src_desktop_shortcuts_shortcuts",
-      "label": "Shortcuts",
+      "id": "src_lib_db_capturemode",
+      "label": "CaptureMode",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 9,
-      "community_name": "CapturePage.tsx",
+      "community": 79,
+      "community_name": "History.tsx",
       "file_type": "code",
-      "norm_label": "shortcuts",
-      "source_file": "src/desktop/Shortcuts.ts",
-      "source_location": "L4"
+      "norm_label": "capturemode",
+      "source_file": "src/lib/Db.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_lib_db_shot",
+      "label": "Shot",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "shot",
+      "source_file": "src/lib/Db.ts",
+      "source_location": "L42"
+    },
+    {
+      "id": "test_chrome_chromemock",
+      "label": "ChromeMock",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 81,
+      "community_name": "test/Chrome.ts",
+      "file_type": "code",
+      "norm_label": "chromemock",
+      "source_file": "test/Chrome.ts",
+      "source_location": "L142"
+    },
+    {
+      "id": "test_chrome_listener",
+      "label": "Listener",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 81,
+      "community_name": "test/Chrome.ts",
+      "file_type": "code",
+      "norm_label": "listener",
+      "source_file": "test/Chrome.ts",
+      "source_location": "L3"
+    },
+    {
+      "id": "src_desktop_updater_updater",
+      "label": "Updater",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 82,
+      "community_name": "@tauri-apps/api",
+      "file_type": "code",
+      "norm_label": "updater",
+      "source_file": "src/desktop/Updater.ts",
+      "source_location": "L130"
+    },
+    {
+      "id": "src_desktop_updater_updatestate",
+      "label": "UpdateState",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 82,
+      "community_name": "@tauri-apps/api",
+      "file_type": "code",
+      "norm_label": "updatestate",
+      "source_file": "src/desktop/Updater.ts",
+      "source_location": "L6"
+    },
+    {
+      "id": "src_lib_db_edits",
+      "label": "Edits",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 86,
+      "community_name": "unit/Editor.test.tsx",
+      "file_type": "code",
+      "norm_label": "edits",
+      "source_file": "src/lib/Db.ts",
+      "source_location": "L37"
     },
     {
       "id": "src_platform_desktop_action",
@@ -1421,7 +1421,7 @@
       "file_type": "code",
       "norm_label": "capture()",
       "source_file": "src/Background.ts",
-      "source_location": "L155"
+      "source_location": "L156"
     },
     {
       "id": "src_background_capturealltabs",
@@ -1433,7 +1433,7 @@
       "file_type": "code",
       "norm_label": "capturealltabs()",
       "source_file": "src/Background.ts",
-      "source_location": "L426"
+      "source_location": "L454"
     },
     {
       "id": "src_background_capturefullpage",
@@ -1449,14 +1449,14 @@
             "callee": "getContext",
             "receiver_type": "OffscreenCanvas",
             "lang": "typescript",
-            "line": "L338",
+            "line": "L366",
             "file": "src/Background.ts"
           }
         ]
       },
       "norm_label": "capturefullpage()",
       "source_file": "src/Background.ts",
-      "source_location": "L283"
+      "source_location": "L290"
     },
     {
       "id": "src_background_captureselection",
@@ -1472,21 +1472,21 @@
             "callee": "getContext",
             "receiver_type": "OffscreenCanvas",
             "lang": "typescript",
-            "line": "L409",
+            "line": "L437",
             "file": "src/Background.ts"
           },
           {
             "callee": "convertToBlob",
             "receiver_type": "OffscreenCanvas",
             "lang": "typescript",
-            "line": "L423",
+            "line": "L451",
             "file": "src/Background.ts"
           }
         ]
       },
       "norm_label": "captureselection()",
       "source_file": "src/Background.ts",
-      "source_location": "L390"
+      "source_location": "L418"
     },
     {
       "id": "src_background_copycapture",
@@ -1498,7 +1498,7 @@
       "file_type": "code",
       "norm_label": "copycapture()",
       "source_file": "src/Background.ts",
-      "source_location": "L243"
+      "source_location": "L250"
     },
     {
       "id": "src_background_ensureoffscreen",
@@ -1510,7 +1510,7 @@
       "file_type": "code",
       "norm_label": "ensureoffscreen()",
       "source_file": "src/Background.ts",
-      "source_location": "L102"
+      "source_location": "L103"
     },
     {
       "id": "src_background_grab",
@@ -1522,7 +1522,7 @@
       "file_type": "code",
       "norm_label": "grab()",
       "source_file": "src/Background.ts",
-      "source_location": "L272"
+      "source_location": "L279"
     },
     {
       "id": "src_background_mountclipboardframe",
@@ -1534,7 +1534,7 @@
       "file_type": "code",
       "norm_label": "mountclipboardframe()",
       "source_file": "src/Background.ts",
-      "source_location": "L467"
+      "source_location": "L517"
     },
     {
       "id": "src_background_playcapturesound",
@@ -1546,7 +1546,7 @@
       "file_type": "code",
       "norm_label": "playcapturesound()",
       "source_file": "src/Background.ts",
-      "source_location": "L125"
+      "source_location": "L126"
     },
     {
       "id": "src_background_preparepage",
@@ -1558,7 +1558,7 @@
       "file_type": "code",
       "norm_label": "preparepage()",
       "source_file": "src/Background.ts",
-      "source_location": "L507"
+      "source_location": "L557"
     },
     {
       "id": "src_background_removeclipboardframe",
@@ -1570,7 +1570,7 @@
       "file_type": "code",
       "norm_label": "removeclipboardframe()",
       "source_file": "src/Background.ts",
-      "source_location": "L489"
+      "source_location": "L539"
     },
     {
       "id": "src_background_report",
@@ -1582,7 +1582,7 @@
       "file_type": "code",
       "norm_label": "report()",
       "source_file": "src/Background.ts",
-      "source_location": "L139"
+      "source_location": "L140"
     },
     {
       "id": "src_background_restorepage",
@@ -1594,7 +1594,7 @@
       "file_type": "code",
       "norm_label": "restorepage()",
       "source_file": "src/Background.ts",
-      "source_location": "L567"
+      "source_location": "L617"
     },
     {
       "id": "src_background_scrollpage",
@@ -1606,7 +1606,7 @@
       "file_type": "code",
       "norm_label": "scrollpage()",
       "source_file": "src/Background.ts",
-      "source_location": "L533"
+      "source_location": "L583"
     },
     {
       "id": "src_background_selectregion",
@@ -1622,21 +1622,21 @@
             "callee": "preventDefault",
             "receiver_type": "KeyboardEvent",
             "lang": "typescript",
-            "line": "L736",
+            "line": "L786",
             "file": "src/Background.ts"
           },
           {
             "callee": "stopPropagation",
             "receiver_type": "KeyboardEvent",
             "lang": "typescript",
-            "line": "L737",
+            "line": "L787",
             "file": "src/Background.ts"
           }
         ]
       },
       "norm_label": "selectregion()",
       "source_file": "src/Background.ts",
-      "source_location": "L584"
+      "source_location": "L634"
     },
     {
       "id": "src_background_setbadge",
@@ -1660,7 +1660,7 @@
       "file_type": "code",
       "norm_label": "showdialog()",
       "source_file": "src/Background.ts",
-      "source_location": "L146"
+      "source_location": "L147"
     },
     {
       "id": "src_background_sleep",
@@ -1684,19 +1684,7 @@
       "file_type": "code",
       "norm_label": "waitfortab()",
       "source_file": "src/Background.ts",
-      "source_location": "L454"
-    },
-    {
-      "id": "src_desktop_home_formatreleasedate",
-      "label": "formatReleaseDate()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "Home.tsx",
-      "file_type": "code",
-      "norm_label": "formatreleasedate()",
-      "source_file": "src/desktop/Home.tsx",
-      "source_location": "L55"
+      "source_location": "L504"
     },
     {
       "id": "src_desktop_home_home",
@@ -1837,30 +1825,6 @@
       "source_location": "L51"
     },
     {
-      "id": "src_desktop_home_openexternal",
-      "label": "openExternal()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "Home.tsx",
-      "file_type": "code",
-      "norm_label": "openexternal()",
-      "source_file": "src/desktop/Home.tsx",
-      "source_location": "L52"
-    },
-    {
-      "id": "src_desktop_home_renderinlinemarkdown",
-      "label": "renderInlineMarkdown()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "Home.tsx",
-      "file_type": "code",
-      "norm_label": "renderinlinemarkdown()",
-      "source_file": "src/desktop/Home.tsx",
-      "source_location": "L68"
-    },
-    {
       "id": "src_desktop_home_showthemeblend",
       "label": "showThemeBlend()",
       "_callable": true,
@@ -1873,28 +1837,16 @@
       "source_location": "L229"
     },
     {
-      "id": "src_desktop_home_updatechangelog",
-      "label": "UpdateChangelog()",
+      "id": "src_platform_desktop_copypng",
+      "label": "copyPng()",
       "_callable": true,
       "_origin": "ast",
       "community": 13,
       "community_name": "Home.tsx",
       "file_type": "code",
-      "norm_label": "updatechangelog()",
-      "source_file": "src/desktop/Home.tsx",
-      "source_location": "L109"
-    },
-    {
-      "id": "src_desktop_home_updateprompt",
-      "label": "UpdatePrompt()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "Home.tsx",
-      "file_type": "code",
-      "norm_label": "updateprompt()",
-      "source_file": "src/desktop/Home.tsx",
-      "source_location": "L162"
+      "norm_label": "copypng()",
+      "source_file": "src/platform/Desktop.ts",
+      "source_location": "L61"
     },
     {
       "id": "src_platform_desktop_bytes",
@@ -2461,16 +2413,64 @@
       "source_location": "L26"
     },
     {
-      "id": "src_editor_menuitem",
-      "label": "MenuItem()",
+      "id": "src_desktop_home_formatreleasedate",
+      "label": "formatReleaseDate()",
       "_callable": true,
       "_origin": "ast",
       "community": 26,
       "community_name": "Popup.tsx",
       "file_type": "code",
-      "norm_label": "menuitem()",
-      "source_file": "src/Editor.tsx",
-      "source_location": "L1688"
+      "norm_label": "formatreleasedate()",
+      "source_file": "src/desktop/Home.tsx",
+      "source_location": "L55"
+    },
+    {
+      "id": "src_desktop_home_openexternal",
+      "label": "openExternal()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Popup.tsx",
+      "file_type": "code",
+      "norm_label": "openexternal()",
+      "source_file": "src/desktop/Home.tsx",
+      "source_location": "L52"
+    },
+    {
+      "id": "src_desktop_home_renderinlinemarkdown",
+      "label": "renderInlineMarkdown()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Popup.tsx",
+      "file_type": "code",
+      "norm_label": "renderinlinemarkdown()",
+      "source_file": "src/desktop/Home.tsx",
+      "source_location": "L68"
+    },
+    {
+      "id": "src_desktop_home_updatechangelog",
+      "label": "UpdateChangelog()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Popup.tsx",
+      "file_type": "code",
+      "norm_label": "updatechangelog()",
+      "source_file": "src/desktop/Home.tsx",
+      "source_location": "L109"
+    },
+    {
+      "id": "src_desktop_home_updateprompt",
+      "label": "UpdatePrompt()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Popup.tsx",
+      "file_type": "code",
+      "norm_label": "updateprompt()",
+      "source_file": "src/desktop/Home.tsx",
+      "source_location": "L162"
     },
     {
       "id": "src_history_daylabel",
@@ -2527,16 +2527,16 @@
       "source_location": "L101"
     },
     {
-      "id": "src_history_history_remove",
-      "label": "remove()",
+      "id": "src_history_history_copy",
+      "label": "copy()",
       "_callable": true,
       "_origin": "ast",
       "community": 26,
       "community_name": "Popup.tsx",
       "file_type": "code",
-      "norm_label": "remove()",
+      "norm_label": "copy()",
       "source_file": "src/History.tsx",
-      "source_location": "L207"
+      "source_location": "L249"
     },
     {
       "id": "src_history_history_toggle",
@@ -2563,18 +2563,6 @@
       "source_location": "L43"
     },
     {
-      "id": "src_lib_db_deleteshots",
-      "label": "deleteShots()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "deleteshots()",
-      "source_file": "src/lib/Db.ts",
-      "source_location": "L144"
-    },
-    {
       "id": "src_lib_export_formatbytes",
       "label": "formatBytes()",
       "_callable": true,
@@ -2585,6 +2573,66 @@
       "norm_label": "formatbytes()",
       "source_file": "src/lib/Export.ts",
       "source_location": "L14"
+    },
+    {
+      "id": "src_popup_openpage",
+      "label": "openPage()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Popup.tsx",
+      "file_type": "code",
+      "norm_label": "openpage()",
+      "source_file": "src/Popup.tsx",
+      "source_location": "L56"
+    },
+    {
+      "id": "src_popup_popup",
+      "label": "Popup()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Popup.tsx",
+      "file_type": "code",
+      "norm_label": "popup()",
+      "source_file": "src/Popup.tsx",
+      "source_location": "L61"
+    },
+    {
+      "id": "src_popup_popup_capture",
+      "label": "capture()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Popup.tsx",
+      "file_type": "code",
+      "norm_label": "capture()",
+      "source_file": "src/Popup.tsx",
+      "source_location": "L132"
+    },
+    {
+      "id": "src_popup_popup_changealltabsfullpage",
+      "label": "changeAllTabsFullPage()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Popup.tsx",
+      "file_type": "code",
+      "norm_label": "changealltabsfullpage()",
+      "source_file": "src/Popup.tsx",
+      "source_location": "L231"
+    },
+    {
+      "id": "src_popup_popup_changedelay",
+      "label": "changeDelay()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Popup.tsx",
+      "file_type": "code",
+      "norm_label": "changedelay()",
+      "source_file": "src/Popup.tsx",
+      "source_location": "L226"
     },
     {
       "id": "src_ui_confirmdialog",
@@ -2689,54 +2737,6 @@
       "source_location": "L5"
     },
     {
-      "id": "test_chrome_createchrome",
-      "label": "createChrome()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 40,
-      "community_name": "test/Chrome.ts",
-      "file_type": "code",
-      "norm_label": "createchrome()",
-      "source_file": "test/Chrome.ts",
-      "source_location": "L57"
-    },
-    {
-      "id": "test_chrome_event",
-      "label": "event()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 40,
-      "community_name": "test/Chrome.ts",
-      "file_type": "code",
-      "norm_label": "event()",
-      "source_file": "test/Chrome.ts",
-      "source_location": "L6"
-    },
-    {
-      "id": "test_chrome_installchrome",
-      "label": "installChrome()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 40,
-      "community_name": "test/Chrome.ts",
-      "file_type": "code",
-      "norm_label": "installchrome()",
-      "source_file": "test/Chrome.ts",
-      "source_location": "L144"
-    },
-    {
-      "id": "test_chrome_storagearea",
-      "label": "storageArea()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 40,
-      "community_name": "test/Chrome.ts",
-      "file_type": "code",
-      "norm_label": "storagearea()",
-      "source_file": "test/Chrome.ts",
-      "source_location": "L19"
-    },
-    {
       "id": "test_setup_bitmap",
       "label": "bitmap()",
       "_callable": true,
@@ -2785,6 +2785,30 @@
       "source_location": "L56"
     },
     {
+      "id": "test_setup_htmlcanvaselement_toblob",
+      "label": ".toBlob()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 40,
+      "community_name": "test/Chrome.ts",
+      "file_type": "code",
+      "norm_label": ".toblob()",
+      "source_file": "test/Setup.ts",
+      "source_location": "L46"
+    },
+    {
+      "id": "test_setup_imageblob",
+      "label": "imageBlob()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 40,
+      "community_name": "test/Chrome.ts",
+      "file_type": "code",
+      "norm_label": "imageblob()",
+      "source_file": "test/Setup.ts",
+      "source_location": "L15"
+    },
+    {
       "id": "test_setup_observe",
       "label": "observe()",
       "_callable": true,
@@ -2809,28 +2833,40 @@
       "source_location": "L110"
     },
     {
-      "id": "test_unit_lib_capturesound_test_createmockaudiocontext",
-      "label": "createMockAudioContext()",
+      "id": "test_unit_desktop_editor_test_exportas",
+      "label": "exportAs()",
       "_callable": true,
       "_origin": "ast",
       "community": 40,
       "community_name": "test/Chrome.ts",
       "file_type": "code",
-      "norm_label": "createmockaudiocontext()",
-      "source_file": "test/unit/lib/CaptureSound.test.ts",
-      "source_location": "L3"
+      "norm_label": "exportas()",
+      "source_file": "test/unit/desktop/Editor.test.tsx",
+      "source_location": "L54"
     },
     {
-      "id": "test_unit_offscreen_test_send",
-      "label": "send()",
+      "id": "test_unit_desktop_editor_test_open",
+      "label": "open()",
       "_callable": true,
       "_origin": "ast",
       "community": 40,
       "community_name": "test/Chrome.ts",
       "file_type": "code",
-      "norm_label": "send()",
-      "source_file": "test/unit/Offscreen.test.ts",
-      "source_location": "L26"
+      "norm_label": "open()",
+      "source_file": "test/unit/desktop/Editor.test.tsx",
+      "source_location": "L41"
+    },
+    {
+      "id": "test_unit_desktop_editor_test_status",
+      "label": "status()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 40,
+      "community_name": "test/Chrome.ts",
+      "file_type": "code",
+      "norm_label": "status()",
+      "source_file": "test/unit/desktop/Editor.test.tsx",
+      "source_location": "L52"
     },
     {
       "id": "test_unit_popup_test_session",
@@ -2855,6 +2891,412 @@
       "norm_label": "tile()",
       "source_file": "test/unit/Popup.test.tsx",
       "source_location": "L24"
+    },
+    {
+      "id": "src_editor_draw_bounds",
+      "label": "bounds()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "save",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L242",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "measureText",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L245",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "restore",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L246",
+            "file": "src/editor/Draw.ts"
+          }
+        ]
+      },
+      "norm_label": "bounds()",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L240"
+    },
+    {
+      "id": "src_editor_draw_constrain",
+      "label": "constrain()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "constrain()",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L325"
+    },
+    {
+      "id": "src_editor_draw_disttosegment",
+      "label": "distToSegment()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "disttosegment()",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L264"
+    },
+    {
+      "id": "src_editor_draw_drawshape",
+      "label": "drawShape()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "save",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L91",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "beginPath",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L98",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "roundRect",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L99",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "stroke",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L100",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "ellipse",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L106",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "moveTo",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L129",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "lineTo",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L130",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "closePath",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L145",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "fill",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L147",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "getContext",
+            "receiver_type": "OffscreenCanvas",
+            "lang": "typescript",
+            "line": "L168",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "drawImage",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L173",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "strokeText",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L184",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "fillText",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L185",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "arc",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L193",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "restore",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L207",
+            "file": "src/editor/Draw.ts"
+          }
+        ]
+      },
+      "norm_label": "drawshape()",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L85"
+    },
+    {
+      "id": "src_editor_draw_font",
+      "label": "font()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "font()",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L66"
+    },
+    {
+      "id": "src_editor_draw_handleat",
+      "label": "handleAt()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "handleat()",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L38"
+    },
+    {
+      "id": "src_editor_draw_handlepoint",
+      "label": "handlePoint()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "handlepoint()",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L30"
+    },
+    {
+      "id": "src_editor_draw_hittest",
+      "label": "hitTest()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "hittest()",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L284"
+    },
+    {
+      "id": "src_editor_draw_islight",
+      "label": "isLight()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "islight()",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L69"
+    },
+    {
+      "id": "src_editor_draw_normrect",
+      "label": "normRect()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "normrect()",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L5"
+    },
+    {
+      "id": "src_editor_draw_render",
+      "label": "render()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "getContext",
+            "receiver_type": "HTMLCanvasElement",
+            "lang": "typescript",
+            "line": "L222",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "setTransform",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L223",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "clearRect",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L224",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "drawImage",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L225",
+            "file": "src/editor/Draw.ts"
+          }
+        ]
+      },
+      "norm_label": "render()",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L211"
+    },
+    {
+      "id": "src_editor_draw_resizerect",
+      "label": "resizeRect()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "resizerect()",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L57"
+    },
+    {
+      "id": "src_editor_draw_tracepath",
+      "label": "tracePath()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "beginPath",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L79",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "moveTo",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L80",
+            "file": "src/editor/Draw.ts"
+          },
+          {
+            "callee": "lineTo",
+            "receiver_type": "CanvasRenderingContext2D",
+            "lang": "typescript",
+            "line": "L81",
+            "file": "src/editor/Draw.ts"
+          }
+        ]
+      },
+      "norm_label": "tracepath()",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L78"
+    },
+    {
+      "id": "src_editor_editor_onpointerdown",
+      "label": "onPointerDown()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "preventDefault",
+            "receiver_type": "KeyboardEvent",
+            "lang": "typescript",
+            "line": "L777",
+            "file": "src/Editor.tsx"
+          }
+        ]
+      },
+      "norm_label": "onpointerdown()",
+      "source_file": "src/Editor.tsx",
+      "source_location": "L774"
+    },
+    {
+      "id": "src_editor_sizefor",
+      "label": "sizeFor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "sizefor()",
+      "source_file": "src/Editor.tsx",
+      "source_location": "L124"
+    },
+    {
+      "id": "test_unit_editor_draw_test_context",
+      "label": "context()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "context()",
+      "source_file": "test/unit/editor/Draw.test.ts",
+      "source_location": "L28"
+    },
+    {
+      "id": "test_unit_editor_draw_test_shape",
+      "label": "shape()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "shape()",
+      "source_file": "test/unit/editor/Draw.test.ts",
+      "source_location": "L15"
     },
     {
       "id": "scripts_bumpversion_bumpversion",
@@ -3229,353 +3671,6 @@
       "source_location": "L126"
     },
     {
-      "id": "src_editor_draw_bounds",
-      "label": "bounds()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "save",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L242",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "measureText",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L245",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "restore",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L246",
-            "file": "src/editor/Draw.ts"
-          }
-        ]
-      },
-      "norm_label": "bounds()",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L240"
-    },
-    {
-      "id": "src_editor_draw_constrain",
-      "label": "constrain()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "constrain()",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L325"
-    },
-    {
-      "id": "src_editor_draw_disttosegment",
-      "label": "distToSegment()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "disttosegment()",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L264"
-    },
-    {
-      "id": "src_editor_draw_drawshape",
-      "label": "drawShape()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "save",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L91",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "beginPath",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L98",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "roundRect",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L99",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "stroke",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L100",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "ellipse",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L106",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "moveTo",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L129",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "lineTo",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L130",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "closePath",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L145",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "fill",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L147",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "getContext",
-            "receiver_type": "OffscreenCanvas",
-            "lang": "typescript",
-            "line": "L168",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "drawImage",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L173",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "strokeText",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L184",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "fillText",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L185",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "arc",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L193",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "restore",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L207",
-            "file": "src/editor/Draw.ts"
-          }
-        ]
-      },
-      "norm_label": "drawshape()",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L85"
-    },
-    {
-      "id": "src_editor_draw_font",
-      "label": "font()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "font()",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L66"
-    },
-    {
-      "id": "src_editor_draw_handleat",
-      "label": "handleAt()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "handleat()",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L38"
-    },
-    {
-      "id": "src_editor_draw_handlepoint",
-      "label": "handlePoint()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "handlepoint()",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L30"
-    },
-    {
-      "id": "src_editor_draw_hittest",
-      "label": "hitTest()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "hittest()",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L284"
-    },
-    {
-      "id": "src_editor_draw_islight",
-      "label": "isLight()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "islight()",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L69"
-    },
-    {
-      "id": "src_editor_draw_normrect",
-      "label": "normRect()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "normrect()",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L5"
-    },
-    {
-      "id": "src_editor_draw_render",
-      "label": "render()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "getContext",
-            "receiver_type": "HTMLCanvasElement",
-            "lang": "typescript",
-            "line": "L222",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "setTransform",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L223",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "clearRect",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L224",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "drawImage",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L225",
-            "file": "src/editor/Draw.ts"
-          }
-        ]
-      },
-      "norm_label": "render()",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L211"
-    },
-    {
-      "id": "src_editor_draw_resizerect",
-      "label": "resizeRect()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "resizerect()",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L57"
-    },
-    {
-      "id": "src_editor_draw_tracepath",
-      "label": "tracePath()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "beginPath",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L79",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "moveTo",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L80",
-            "file": "src/editor/Draw.ts"
-          },
-          {
-            "callee": "lineTo",
-            "receiver_type": "CanvasRenderingContext2D",
-            "lang": "typescript",
-            "line": "L81",
-            "file": "src/editor/Draw.ts"
-          }
-        ]
-      },
-      "norm_label": "tracepath()",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L78"
-    },
-    {
       "id": "src_editor_editor",
       "label": "Editor()",
       "_callable": true,
@@ -3793,29 +3888,6 @@
       "source_location": "L989"
     },
     {
-      "id": "src_editor_editor_onpointerdown",
-      "label": "onPointerDown()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "preventDefault",
-            "receiver_type": "KeyboardEvent",
-            "lang": "typescript",
-            "line": "L777",
-            "file": "src/Editor.tsx"
-          }
-        ]
-      },
-      "norm_label": "onpointerdown()",
-      "source_file": "src/Editor.tsx",
-      "source_location": "L774"
-    },
-    {
       "id": "src_editor_editor_onpointermove",
       "label": "onPointerMove()",
       "_callable": true,
@@ -3862,18 +3934,6 @@
       "norm_label": "redo()",
       "source_file": "src/Editor.tsx",
       "source_location": "L680"
-    },
-    {
-      "id": "src_editor_editor_rename",
-      "label": "rename()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "rename()",
-      "source_file": "src/Editor.tsx",
-      "source_location": "L1186"
     },
     {
       "id": "src_editor_editor_renderfinal",
@@ -3984,51 +4044,16 @@
       "source_location": "L686"
     },
     {
-      "id": "src_editor_sizefor",
-      "label": "sizeFor()",
+      "id": "src_editor_menuitem",
+      "label": "MenuItem()",
       "_callable": true,
       "_origin": "ast",
       "community": 58,
       "community_name": "Editor",
       "file_type": "code",
-      "norm_label": "sizefor()",
+      "norm_label": "menuitem()",
       "source_file": "src/Editor.tsx",
-      "source_location": "L124"
-    },
-    {
-      "id": "src_history_history_copy",
-      "label": "copy()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "copy()",
-      "source_file": "src/History.tsx",
-      "source_location": "L249"
-    },
-    {
-      "id": "src_lib_export_buildpdf",
-      "label": "buildPdf()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "metadata": {
-        "unresolved_calls": [
-          {
-            "callee": "set",
-            "receiver_type": "Uint8Array",
-            "lang": "typescript",
-            "line": "L153",
-            "file": "src/lib/Export.ts"
-          }
-        ]
-      },
-      "norm_label": "buildpdf()",
-      "source_file": "src/lib/Export.ts",
-      "source_location": "L75"
+      "source_location": "L1688"
     },
     {
       "id": "src_lib_export_canvastoblob",
@@ -4052,174 +4077,6 @@
       "norm_label": "canvastoblob()",
       "source_file": "src/lib/Export.ts",
       "source_location": "L28"
-    },
-    {
-      "id": "src_lib_export_canvastopdf",
-      "label": "canvasToPdf()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "canvastopdf()",
-      "source_file": "src/lib/Export.ts",
-      "source_location": "L160"
-    },
-    {
-      "id": "src_lib_export_filename",
-      "label": "fileName()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "filename()",
-      "source_file": "src/lib/Export.ts",
-      "source_location": "L21"
-    },
-    {
-      "id": "src_lib_export_hostof",
-      "label": "hostOf()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "hostof()",
-      "source_file": "src/lib/Export.ts",
-      "source_location": "L6"
-    },
-    {
-      "id": "src_lib_export_test_latin1",
-      "label": "latin1()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "latin1()",
-      "source_file": "src/lib/Export.test.ts",
-      "source_location": "L16"
-    },
-    {
-      "id": "src_lib_export_winansi",
-      "label": "winAnsi()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "winansi()",
-      "source_file": "src/lib/Export.ts",
-      "source_location": "L66"
-    },
-    {
-      "id": "src_platform_chrome_copypng",
-      "label": "copyPng()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "copypng()",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L42"
-    },
-    {
-      "id": "src_platform_chrome_copytext",
-      "label": "copyText()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "copytext()",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L46"
-    },
-    {
-      "id": "src_platform_chrome_downloadblob",
-      "label": "downloadBlob()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "downloadblob()",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L32"
-    },
-    {
-      "id": "src_platform_chrome_guardclose",
-      "label": "guardClose()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "guardclose()",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L28"
-    },
-    {
-      "id": "src_platform_chrome_leavetohistory",
-      "label": "leaveToHistory()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "leavetohistory()",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L25"
-    },
-    {
-      "id": "src_platform_chrome_printpage",
-      "label": "printPage()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "printpage()",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L54"
-    },
-    {
-      "id": "test_unit_editor_draw_test_context",
-      "label": "context()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "context()",
-      "source_file": "test/unit/editor/Draw.test.ts",
-      "source_location": "L28"
-    },
-    {
-      "id": "test_unit_editor_draw_test_shape",
-      "label": "shape()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "shape()",
-      "source_file": "test/unit/editor/Draw.test.ts",
-      "source_location": "L15"
-    },
-    {
-      "id": "test_unit_lib_export_test_latin1",
-      "label": "latin1()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "latin1()",
-      "source_file": "test/unit/lib/Export.test.ts",
-      "source_location": "L16"
     },
     {
       "id": "scripts_changed_classify",
@@ -4354,6 +4211,18 @@
       "source_location": "L234"
     },
     {
+      "id": "src_editor_editor_rename",
+      "label": "rename()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "Db.ts",
+      "file_type": "code",
+      "norm_label": "rename()",
+      "source_file": "src/Editor.tsx",
+      "source_location": "L1186"
+    },
+    {
       "id": "src_history_history_clearall",
       "label": "clearAll()",
       "_callable": true,
@@ -4364,6 +4233,18 @@
       "norm_label": "clearall()",
       "source_file": "src/History.tsx",
       "source_location": "L233"
+    },
+    {
+      "id": "src_history_history_remove",
+      "label": "remove()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "Db.ts",
+      "file_type": "code",
+      "norm_label": "remove()",
+      "source_file": "src/History.tsx",
+      "source_location": "L207"
     },
     {
       "id": "src_lib_db_addshot",
@@ -4388,6 +4269,18 @@
       "norm_label": "clearshots()",
       "source_file": "src/lib/Db.ts",
       "source_location": "L149"
+    },
+    {
+      "id": "src_lib_db_deleteshots",
+      "label": "deleteShots()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "Db.ts",
+      "file_type": "code",
+      "norm_label": "deleteshots()",
+      "source_file": "src/lib/Db.ts",
+      "source_location": "L144"
     },
     {
       "id": "src_lib_db_getshot",
@@ -4468,30 +4361,6 @@
       "source_location": "L74"
     },
     {
-      "id": "test_setup_htmlcanvaselement_toblob",
-      "label": ".toBlob()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": ".toblob()",
-      "source_file": "test/Setup.ts",
-      "source_location": "L46"
-    },
-    {
-      "id": "test_setup_imageblob",
-      "label": "imageBlob()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": "imageblob()",
-      "source_file": "test/Setup.ts",
-      "source_location": "L15"
-    },
-    {
       "id": "test_unit_clipboard_test_send",
       "label": "send()",
       "_callable": true,
@@ -4504,100 +4373,16 @@
       "source_location": "L15"
     },
     {
-      "id": "test_unit_desktop_editor_test_exportas",
-      "label": "exportAs()",
+      "id": "test_unit_desktop_capture_test_cmds",
+      "label": "cmds()",
       "_callable": true,
       "_origin": "ast",
       "community": 7,
       "community_name": "Db.ts",
       "file_type": "code",
-      "norm_label": "exportas()",
-      "source_file": "test/unit/desktop/Editor.test.tsx",
-      "source_location": "L54"
-    },
-    {
-      "id": "test_unit_desktop_editor_test_open",
-      "label": "open()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": "open()",
-      "source_file": "test/unit/desktop/Editor.test.tsx",
-      "source_location": "L41"
-    },
-    {
-      "id": "test_unit_desktop_editor_test_status",
-      "label": "status()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": "status()",
-      "source_file": "test/unit/desktop/Editor.test.tsx",
-      "source_location": "L52"
-    },
-    {
-      "id": "test_unit_editor_test_button",
-      "label": "button()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": "button()",
-      "source_file": "test/unit/Editor.test.tsx",
-      "source_location": "L57"
-    },
-    {
-      "id": "test_unit_editor_test_canvas",
-      "label": "canvas()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": "canvas()",
-      "source_file": "test/unit/Editor.test.tsx",
-      "source_location": "L52"
-    },
-    {
-      "id": "test_unit_editor_test_drag",
-      "label": "drag()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": "drag()",
-      "source_file": "test/unit/Editor.test.tsx",
-      "source_location": "L59"
-    },
-    {
-      "id": "test_unit_editor_test_key",
-      "label": "key()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": "key()",
-      "source_file": "test/unit/Editor.test.tsx",
-      "source_location": "L53"
-    },
-    {
-      "id": "test_unit_editor_test_meta",
-      "label": "meta()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": "meta()",
-      "source_file": "test/unit/Editor.test.tsx",
-      "source_location": "L55"
+      "norm_label": "cmds()",
+      "source_file": "test/unit/desktop/Capture.test.ts",
+      "source_location": "L36"
     },
     {
       "id": "test_unit_editor_test_open",
@@ -4610,30 +4395,6 @@
       "norm_label": "open()",
       "source_file": "test/unit/Editor.test.tsx",
       "source_location": "L36"
-    },
-    {
-      "id": "test_unit_editor_test_savededits",
-      "label": "savedEdits()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": "savededits()",
-      "source_file": "test/unit/Editor.test.tsx",
-      "source_location": "L79"
-    },
-    {
-      "id": "test_unit_editor_test_status",
-      "label": "status()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": "status()",
-      "source_file": "test/unit/Editor.test.tsx",
-      "source_location": "L56"
     },
     {
       "id": "test_unit_history_test_card",
@@ -4804,12 +4565,275 @@
       "source_location": "L3"
     },
     {
+      "id": "src_lib_export_buildpdf",
+      "label": "buildPdf()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "set",
+            "receiver_type": "Uint8Array",
+            "lang": "typescript",
+            "line": "L153",
+            "file": "src/lib/Export.ts"
+          }
+        ]
+      },
+      "norm_label": "buildpdf()",
+      "source_file": "src/lib/Export.ts",
+      "source_location": "L75"
+    },
+    {
+      "id": "src_lib_export_canvastopdf",
+      "label": "canvasToPdf()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "canvastopdf()",
+      "source_file": "src/lib/Export.ts",
+      "source_location": "L160"
+    },
+    {
+      "id": "src_lib_export_filename",
+      "label": "fileName()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "filename()",
+      "source_file": "src/lib/Export.ts",
+      "source_location": "L21"
+    },
+    {
+      "id": "src_lib_export_hostof",
+      "label": "hostOf()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "hostof()",
+      "source_file": "src/lib/Export.ts",
+      "source_location": "L6"
+    },
+    {
+      "id": "src_lib_export_test_latin1",
+      "label": "latin1()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "latin1()",
+      "source_file": "src/lib/Export.test.ts",
+      "source_location": "L16"
+    },
+    {
+      "id": "src_lib_export_winansi",
+      "label": "winAnsi()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "winansi()",
+      "source_file": "src/lib/Export.ts",
+      "source_location": "L66"
+    },
+    {
+      "id": "src_platform_chrome_copypng",
+      "label": "copyPng()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "copypng()",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L42"
+    },
+    {
+      "id": "src_platform_chrome_copytext",
+      "label": "copyText()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "copytext()",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L46"
+    },
+    {
+      "id": "src_platform_chrome_downloadblob",
+      "label": "downloadBlob()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "downloadblob()",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L32"
+    },
+    {
+      "id": "src_platform_chrome_guardclose",
+      "label": "guardClose()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "guardclose()",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L28"
+    },
+    {
+      "id": "src_platform_chrome_leavetohistory",
+      "label": "leaveToHistory()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "leavetohistory()",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L25"
+    },
+    {
+      "id": "src_platform_chrome_printpage",
+      "label": "printPage()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "printpage()",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L54"
+    },
+    {
+      "id": "test_unit_lib_export_test_latin1",
+      "label": "latin1()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "latin1()",
+      "source_file": "test/unit/lib/Export.test.ts",
+      "source_location": "L16"
+    },
+    {
+      "id": "test_chrome_createchrome",
+      "label": "createChrome()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 81,
+      "community_name": "test/Chrome.ts",
+      "file_type": "code",
+      "norm_label": "createchrome()",
+      "source_file": "test/Chrome.ts",
+      "source_location": "L57"
+    },
+    {
+      "id": "test_chrome_event",
+      "label": "event()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 81,
+      "community_name": "test/Chrome.ts",
+      "file_type": "code",
+      "norm_label": "event()",
+      "source_file": "test/Chrome.ts",
+      "source_location": "L6"
+    },
+    {
+      "id": "test_chrome_installchrome",
+      "label": "installChrome()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 81,
+      "community_name": "test/Chrome.ts",
+      "file_type": "code",
+      "norm_label": "installchrome()",
+      "source_file": "test/Chrome.ts",
+      "source_location": "L144"
+    },
+    {
+      "id": "test_chrome_storagearea",
+      "label": "storageArea()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 81,
+      "community_name": "test/Chrome.ts",
+      "file_type": "code",
+      "norm_label": "storagearea()",
+      "source_file": "test/Chrome.ts",
+      "source_location": "L19"
+    },
+    {
+      "id": "test_unit_offscreen_test_send",
+      "label": "send()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 81,
+      "community_name": "test/Chrome.ts",
+      "file_type": "code",
+      "norm_label": "send()",
+      "source_file": "test/unit/Offscreen.test.ts",
+      "source_location": "L26"
+    },
+    {
+      "id": "src_desktop_editorglass_applyeditorglass",
+      "label": "applyEditorGlass()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 82,
+      "community_name": "@tauri-apps/api",
+      "file_type": "code",
+      "norm_label": "applyeditorglass()",
+      "source_file": "src/desktop/EditorGlass.ts",
+      "source_location": "L22"
+    },
+    {
+      "id": "src_desktop_editorglass_loadblend",
+      "label": "loadBlend()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 82,
+      "community_name": "@tauri-apps/api",
+      "file_type": "code",
+      "norm_label": "loadblend()",
+      "source_file": "src/desktop/EditorGlass.ts",
+      "source_location": "L5"
+    },
+    {
+      "id": "src_desktop_editorglass_watcheditorglass",
+      "label": "watchEditorGlass()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 82,
+      "community_name": "@tauri-apps/api",
+      "file_type": "code",
+      "norm_label": "watcheditorglass()",
+      "source_file": "src/desktop/EditorGlass.ts",
+      "source_location": "L53"
+    },
+    {
       "id": "src_desktop_updater_useupdater",
       "label": "useUpdater()",
       "_callable": true,
       "_origin": "ast",
       "community": 82,
-      "community_name": "Updater.ts",
+      "community_name": "@tauri-apps/api",
       "file_type": "code",
       "metadata": {
         "unresolved_calls": [
@@ -4837,54 +4861,6 @@
       "norm_label": "listshots()",
       "source_file": "src/lib/Db.ts",
       "source_location": "L134"
-    },
-    {
-      "id": "src_popup_openpage",
-      "label": "openPage()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 83,
-      "community_name": "Background.test.ts",
-      "file_type": "code",
-      "norm_label": "openpage()",
-      "source_file": "src/Popup.tsx",
-      "source_location": "L56"
-    },
-    {
-      "id": "src_popup_popup",
-      "label": "Popup()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 83,
-      "community_name": "Background.test.ts",
-      "file_type": "code",
-      "norm_label": "popup()",
-      "source_file": "src/Popup.tsx",
-      "source_location": "L61"
-    },
-    {
-      "id": "src_popup_popup_capture",
-      "label": "capture()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 83,
-      "community_name": "Background.test.ts",
-      "file_type": "code",
-      "norm_label": "capture()",
-      "source_file": "src/Popup.tsx",
-      "source_location": "L130"
-    },
-    {
-      "id": "src_popup_popup_changedelay",
-      "label": "changeDelay()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 83,
-      "community_name": "Background.test.ts",
-      "file_type": "code",
-      "norm_label": "changedelay()",
-      "source_file": "src/Popup.tsx",
-      "source_location": "L216"
     },
     {
       "id": "test_unit_background_test_badgetexts",
@@ -5054,28 +5030,16 @@
       "source_location": "L27"
     },
     {
-      "id": "src_platform_desktop_copypng",
-      "label": "copyPng()",
+      "id": "test_unit_lib_capturesound_test_createmockaudiocontext",
+      "label": "createMockAudioContext()",
       "_callable": true,
       "_origin": "ast",
       "community": 84,
       "community_name": "Capture.ts",
       "file_type": "code",
-      "norm_label": "copypng()",
-      "source_file": "src/platform/Desktop.ts",
-      "source_location": "L61"
-    },
-    {
-      "id": "test_unit_desktop_capture_test_cmds",
-      "label": "cmds()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 84,
-      "community_name": "Capture.ts",
-      "file_type": "code",
-      "norm_label": "cmds()",
-      "source_file": "test/unit/desktop/Capture.test.ts",
-      "source_location": "L36"
+      "norm_label": "createmockaudiocontext()",
+      "source_file": "test/unit/lib/CaptureSound.test.ts",
+      "source_location": "L3"
     },
     {
       "id": "test_unit_lib_capturesound_test_importcapturesound",
@@ -5090,40 +5054,88 @@
       "source_location": "L45"
     },
     {
-      "id": "src_desktop_editorglass_applyeditorglass",
-      "label": "applyEditorGlass()",
+      "id": "test_unit_editor_test_button",
+      "label": "button()",
       "_callable": true,
       "_origin": "ast",
       "community": 86,
-      "community_name": "@tauri-apps/api",
+      "community_name": "unit/Editor.test.tsx",
       "file_type": "code",
-      "norm_label": "applyeditorglass()",
-      "source_file": "src/desktop/EditorGlass.ts",
-      "source_location": "L22"
+      "norm_label": "button()",
+      "source_file": "test/unit/Editor.test.tsx",
+      "source_location": "L57"
     },
     {
-      "id": "src_desktop_editorglass_loadblend",
-      "label": "loadBlend()",
+      "id": "test_unit_editor_test_canvas",
+      "label": "canvas()",
       "_callable": true,
       "_origin": "ast",
       "community": 86,
-      "community_name": "@tauri-apps/api",
+      "community_name": "unit/Editor.test.tsx",
       "file_type": "code",
-      "norm_label": "loadblend()",
-      "source_file": "src/desktop/EditorGlass.ts",
-      "source_location": "L5"
+      "norm_label": "canvas()",
+      "source_file": "test/unit/Editor.test.tsx",
+      "source_location": "L52"
     },
     {
-      "id": "src_desktop_editorglass_watcheditorglass",
-      "label": "watchEditorGlass()",
+      "id": "test_unit_editor_test_drag",
+      "label": "drag()",
       "_callable": true,
       "_origin": "ast",
       "community": 86,
-      "community_name": "@tauri-apps/api",
+      "community_name": "unit/Editor.test.tsx",
       "file_type": "code",
-      "norm_label": "watcheditorglass()",
-      "source_file": "src/desktop/EditorGlass.ts",
+      "norm_label": "drag()",
+      "source_file": "test/unit/Editor.test.tsx",
+      "source_location": "L59"
+    },
+    {
+      "id": "test_unit_editor_test_key",
+      "label": "key()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 86,
+      "community_name": "unit/Editor.test.tsx",
+      "file_type": "code",
+      "norm_label": "key()",
+      "source_file": "test/unit/Editor.test.tsx",
       "source_location": "L53"
+    },
+    {
+      "id": "test_unit_editor_test_meta",
+      "label": "meta()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 86,
+      "community_name": "unit/Editor.test.tsx",
+      "file_type": "code",
+      "norm_label": "meta()",
+      "source_file": "test/unit/Editor.test.tsx",
+      "source_location": "L55"
+    },
+    {
+      "id": "test_unit_editor_test_savededits",
+      "label": "savedEdits()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 86,
+      "community_name": "unit/Editor.test.tsx",
+      "file_type": "code",
+      "norm_label": "savededits()",
+      "source_file": "test/unit/Editor.test.tsx",
+      "source_location": "L79"
+    },
+    {
+      "id": "test_unit_editor_test_status",
+      "label": "status()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 86,
+      "community_name": "unit/Editor.test.tsx",
+      "file_type": "code",
+      "norm_label": "status()",
+      "source_file": "test/unit/Editor.test.tsx",
+      "source_location": "L56"
     },
     {
       "id": "pnpmfile_readpackage",
@@ -5186,6 +5198,18 @@
       "source_location": "L46"
     },
     {
+      "id": "src_tauri_src_selection_pickablewindow",
+      "label": "PickableWindow",
+      "_origin": "ast",
+      "_rust_declaration_count": 1,
+      "community": 17,
+      "community_name": "pick",
+      "file_type": "code",
+      "norm_label": "pickablewindow",
+      "source_file": "src-tauri/src/selection.rs",
+      "source_location": "L31"
+    },
+    {
       "id": "src_tauri_src_selection_picked",
       "label": "Picked",
       "_origin": "ast",
@@ -5222,18 +5246,6 @@
       "source_location": "L69"
     },
     {
-      "id": "src_tauri_src_selection_pickablewindow",
-      "label": "PickableWindow",
-      "_origin": "ast",
-      "_rust_declaration_count": 1,
-      "community": 25,
-      "community_name": "filter_window",
-      "file_type": "code",
-      "norm_label": "pickablewindow",
-      "source_file": "src-tauri/src/selection.rs",
-      "source_location": "L31"
-    },
-    {
       "id": "src_tauri_src_selection_rawwindow",
       "label": "RawWindow",
       "_origin": "ast",
@@ -5244,18 +5256,6 @@
       "norm_label": "rawwindow",
       "source_file": "src-tauri/src/selection.rs",
       "source_location": "L75"
-    },
-    {
-      "id": "src_tauri_src_capture_captureinfo",
-      "label": "CaptureInfo",
-      "_origin": "ast",
-      "_rust_declaration_count": 1,
-      "community": 3,
-      "community_name": "capture.rs",
-      "file_type": "code",
-      "norm_label": "captureinfo",
-      "source_file": "src-tauri/src/capture.rs",
-      "source_location": "L28"
     },
     {
       "id": "src_tauri_src_capture_rect",
@@ -5390,6 +5390,18 @@
       "source_location": "L25"
     },
     {
+      "id": "src_tauri_src_capture_captureinfo",
+      "label": "CaptureInfo",
+      "_origin": "ast",
+      "_rust_declaration_count": 1,
+      "community": 87,
+      "community_name": "capture_screen",
+      "file_type": "code",
+      "norm_label": "captureinfo",
+      "source_file": "src-tauri/src/capture.rs",
+      "source_location": "L28"
+    },
+    {
       "id": "pdfjs_dist",
       "label": "pdfjs-dist",
       "_origin": "ast",
@@ -5400,17 +5412,6 @@
       "norm_label": "pdfjs-dist",
       "source_file": "pdfjs-dist",
       "type": "module"
-    },
-    {
-      "id": "package_dependencies_pdfjs_dist",
-      "label": "pdfjs-dist@^6.5.438",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "DocumentImport.ts",
-      "file_type": "code",
-      "norm_label": "pdfjs-dist@^6.5.438",
-      "source_file": "package.json",
-      "source_location": "L54"
     },
     {
       "id": "src_desktop_documentimport",
@@ -5499,17 +5500,6 @@
       "norm_label": "getdocumentmock",
       "source_file": "test/unit/desktop/DocumentImport.test.ts",
       "source_location": "L16"
-    },
-    {
-      "id": "ref_pdfjs_dist",
-      "label": "pdfjs-dist",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "DocumentImport.ts",
-      "file_type": "concept",
-      "norm_label": "pdfjs-dist",
-      "source_file": "package.json",
-      "source_location": "L54"
     },
     {
       "id": "src_remotion_audiomarkers",
@@ -6106,70 +6096,70 @@
       "source_location": "L76"
     },
     {
-      "id": "package_devdependencies_lint_staged",
-      "label": "lint-staged@^17.6.0",
+      "id": "src_popup_root",
+      "label": "root",
       "_origin": "ast",
       "community": 106,
-      "community_name": "lint-staged@^17.6.0",
+      "community_name": "Popup HTML Host",
       "file_type": "code",
-      "norm_label": "lint-staged@^17.6.0",
-      "source_file": "package.json",
-      "source_location": "L78"
+      "norm_label": "root",
+      "source_file": "src/Popup.tsx",
+      "source_location": "L398"
     },
     {
-      "id": "ref_lint_staged",
-      "label": "lint-staged",
-      "_origin": "ast",
-      "community": 106,
-      "community_name": "lint-staged@^17.6.0",
-      "file_type": "concept",
-      "norm_label": "lint-staged",
-      "source_file": "package.json",
-      "source_location": "L78"
-    },
-    {
-      "id": "package_devdependencies_remotion_cli",
-      "label": "@remotion/cli@^4.0.542",
+      "id": "src_tauri_src_lib_cgpreflightscreencaptureaccess",
+      "label": "CGPreflightScreenCaptureAccess()",
       "_origin": "ast",
       "community": 107,
-      "community_name": "@remotion/cli@^4.0.542",
+      "community_name": "screen_access",
       "file_type": "code",
-      "norm_label": "@remotion/cli@^4.0.542",
-      "source_file": "package.json",
-      "source_location": "L61"
+      "norm_label": "cgpreflightscreencaptureaccess()",
+      "source_file": "src-tauri/src/lib.rs",
+      "source_location": "L349"
     },
     {
-      "id": "ref_remotion_cli",
-      "label": "@remotion/cli",
+      "id": "src_tauri_src_lib_cgrequestscreencaptureaccess",
+      "label": "CGRequestScreenCaptureAccess()",
       "_origin": "ast",
       "community": 107,
-      "community_name": "@remotion/cli@^4.0.542",
-      "file_type": "concept",
-      "norm_label": "@remotion/cli",
-      "source_file": "package.json",
-      "source_location": "L61"
-    },
-    {
-      "id": "package_devdependencies_types_chrome",
-      "label": "@types/chrome@^0.3.6",
-      "_origin": "ast",
-      "community": 108,
-      "community_name": "@types/chrome@^0.3.6",
+      "community_name": "screen_access",
       "file_type": "code",
-      "norm_label": "@types/chrome@^0.3.6",
-      "source_file": "package.json",
-      "source_location": "L66"
+      "norm_label": "cgrequestscreencaptureaccess()",
+      "source_file": "src-tauri/src/lib.rs",
+      "source_location": "L350"
     },
     {
-      "id": "ref_types_chrome",
-      "label": "@types/chrome",
+      "id": "src_tauri_src_lib_screen_access",
+      "label": "screen_access()",
+      "_origin": "ast",
+      "community": 107,
+      "community_name": "screen_access",
+      "file_type": "code",
+      "norm_label": "screen_access()",
+      "source_file": "src-tauri/src/lib.rs",
+      "source_location": "L355"
+    },
+    {
+      "id": "package_devdependencies_jsdom",
+      "label": "jsdom@^26.1.0",
       "_origin": "ast",
       "community": 108,
-      "community_name": "@types/chrome@^0.3.6",
-      "file_type": "concept",
-      "norm_label": "@types/chrome",
+      "community_name": "jsdom@^26.1.0",
+      "file_type": "code",
+      "norm_label": "jsdom@^26.1.0",
       "source_file": "package.json",
-      "source_location": "L66"
+      "source_location": "L77"
+    },
+    {
+      "id": "ref_jsdom",
+      "label": "jsdom",
+      "_origin": "ast",
+      "community": 108,
+      "community_name": "jsdom@^26.1.0",
+      "file_type": "concept",
+      "norm_label": "jsdom",
+      "source_file": "package.json",
+      "source_location": "L77"
     },
     {
       "id": "package_devdependencies_types_node",
@@ -6349,48 +6339,114 @@
       "source_location": "L69"
     },
     {
-      "id": "package_devdependencies_typescript",
-      "label": "typescript@^7.0.2",
+      "id": "package_devdependencies_prettier",
+      "label": "prettier@^3.9.10",
       "_origin": "ast",
       "community": 111,
-      "community_name": "typescript@^7.0.2",
+      "community_name": "prettier@^3.9.10",
       "file_type": "code",
-      "norm_label": "typescript@^7.0.2",
+      "norm_label": "prettier@^3.9.10",
       "source_file": "package.json",
-      "source_location": "L82"
+      "source_location": "L79"
     },
     {
-      "id": "ref_typescript",
-      "label": "typescript",
+      "id": "ref_prettier",
+      "label": "prettier",
       "_origin": "ast",
       "community": 111,
-      "community_name": "typescript@^7.0.2",
+      "community_name": "prettier@^3.9.10",
       "file_type": "concept",
-      "norm_label": "typescript",
+      "norm_label": "prettier",
       "source_file": "package.json",
-      "source_location": "L82"
+      "source_location": "L79"
     },
     {
-      "id": "package_devdependencies_vite",
-      "label": "vite@^8.3.5",
+      "id": "package_devdependencies_remotion_shapes",
+      "label": "@remotion/shapes@^4.0.542",
       "_origin": "ast",
       "community": 112,
-      "community_name": "vite",
+      "community_name": "@remotion/shapes@^4.0.542",
       "file_type": "code",
-      "norm_label": "vite@^8.3.5",
+      "norm_label": "@remotion/shapes@^4.0.542",
       "source_file": "package.json",
-      "source_location": "L84"
+      "source_location": "L62"
     },
     {
-      "id": "ref_vite",
-      "label": "vite",
+      "id": "ref_remotion_shapes",
+      "label": "@remotion/shapes",
       "_origin": "ast",
       "community": 112,
-      "community_name": "vite",
+      "community_name": "@remotion/shapes@^4.0.542",
       "file_type": "concept",
-      "norm_label": "vite",
+      "norm_label": "@remotion/shapes",
       "source_file": "package.json",
-      "source_location": "L84"
+      "source_location": "L62"
+    },
+    {
+      "id": "package_devdependencies_tauri_apps_cli",
+      "label": "@tauri-apps/cli@^2.12.4",
+      "_origin": "ast",
+      "community": 113,
+      "community_name": "@tauri-apps/cli@^2.12.4",
+      "file_type": "code",
+      "norm_label": "@tauri-apps/cli@^2.12.4",
+      "source_file": "package.json",
+      "source_location": "L63"
+    },
+    {
+      "id": "ref_tauri_apps_cli",
+      "label": "@tauri-apps/cli",
+      "_origin": "ast",
+      "community": 113,
+      "community_name": "@tauri-apps/cli@^2.12.4",
+      "file_type": "concept",
+      "norm_label": "@tauri-apps/cli",
+      "source_file": "package.json",
+      "source_location": "L63"
+    },
+    {
+      "id": "package_devdependencies_testing_library_dom",
+      "label": "@testing-library/dom@^10.4.2",
+      "_origin": "ast",
+      "community": 114,
+      "community_name": "@testing-library/dom@^10.4.2",
+      "file_type": "code",
+      "norm_label": "@testing-library/dom@^10.4.2",
+      "source_file": "package.json",
+      "source_location": "L64"
+    },
+    {
+      "id": "ref_testing_library_dom",
+      "label": "@testing-library/dom",
+      "_origin": "ast",
+      "community": 114,
+      "community_name": "@testing-library/dom@^10.4.2",
+      "file_type": "concept",
+      "norm_label": "@testing-library/dom",
+      "source_file": "package.json",
+      "source_location": "L64"
+    },
+    {
+      "id": "package_devdependencies_types_react",
+      "label": "@types/react@^19.3.0",
+      "_origin": "ast",
+      "community": 115,
+      "community_name": "@types/react@^19.3.0",
+      "file_type": "code",
+      "norm_label": "@types/react@^19.3.0",
+      "source_file": "package.json",
+      "source_location": "L68"
+    },
+    {
+      "id": "ref_types_react",
+      "label": "@types/react",
+      "_origin": "ast",
+      "community": 115,
+      "community_name": "@types/react@^19.3.0",
+      "file_type": "concept",
+      "norm_label": "@types/react",
+      "source_file": "package.json",
+      "source_location": "L68"
     },
     {
       "id": "src_background",
@@ -6435,17 +6491,6 @@
       "norm_label": "modes",
       "source_file": "src/Background.ts",
       "source_location": "L3"
-    },
-    {
-      "id": "src_popup_root",
-      "label": "root",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "Home.tsx",
-      "file_type": "code",
-      "norm_label": "root",
-      "source_file": "src/Popup.tsx",
-      "source_location": "L363"
     },
     {
       "id": "src_platform_desktop",
@@ -6844,6 +6889,17 @@
       "source_location": "L566"
     },
     {
+      "id": "src_tauri_src_selection_finish_selection",
+      "label": "finish_selection()",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "pick",
+      "file_type": "code",
+      "norm_label": "finish_selection()",
+      "source_file": "src-tauri/src/selection.rs",
+      "source_location": "L484"
+    },
+    {
       "id": "src_tauri_src_selection_frame_39d88b",
       "label": "frame()",
       "_origin": "ast",
@@ -6897,6 +6953,17 @@
       "norm_label": "picks_only_offered_windows_with_cropped_fallback()",
       "source_file": "src-tauri/src/selection.rs",
       "source_location": "L580"
+    },
+    {
+      "id": "src_tauri_src_selection_rs_rect",
+      "label": "Rect",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "pick",
+      "file_type": "code",
+      "norm_label": "rect",
+      "source_file": "",
+      "source_location": ""
     },
     {
       "id": "src_tauri_src_selection_rs_rgbaimage",
@@ -6963,6 +7030,28 @@
       "norm_label": "overlay_window()",
       "source_file": "src-tauri/src/selection.rs",
       "source_location": "L321"
+    },
+    {
+      "id": "src_tauri_src_selection_resolve_window_image",
+      "label": "resolve_window_image()",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "select",
+      "file_type": "code",
+      "norm_label": "resolve_window_image()",
+      "source_file": "src-tauri/src/selection.rs",
+      "source_location": "L510"
+    },
+    {
+      "id": "src_tauri_src_selection_resolves_window_image_using_fallback_when_standalone_missing",
+      "label": "resolves_window_image_using_fallback_when_standalone_missing()",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "select",
+      "file_type": "code",
+      "norm_label": "resolves_window_image_using_fallback_when_standalone_missing()",
+      "source_file": "src-tauri/src/selection.rs",
+      "source_location": "L592"
     },
     {
       "id": "src_tauri_src_selection_rs_apphandle",
@@ -7691,17 +7780,6 @@
       "source_location": "L78"
     },
     {
-      "id": "package_dependencies_driver_js",
-      "label": "driver.js@^1.10.2",
-      "_origin": "ast",
-      "community": 20,
-      "community_name": "Interactive Editor Canvas",
-      "file_type": "code",
-      "norm_label": "driver.js@^1.10.2",
-      "source_file": "package.json",
-      "source_location": "L53"
-    },
-    {
       "id": "src_desktop_producttour",
       "label": "ProductTour.tsx",
       "_origin": "ast",
@@ -7766,17 +7844,6 @@
       "norm_label": "mockshortcuts",
       "source_file": "test/unit/desktop/ProductTour.test.tsx",
       "source_location": "L27"
-    },
-    {
-      "id": "ref_driver_js",
-      "label": "driver.js",
-      "_origin": "ast",
-      "community": 20,
-      "community_name": "Interactive Editor Canvas",
-      "file_type": "concept",
-      "norm_label": "driver.js",
-      "source_file": "package.json",
-      "source_location": "L53"
     },
     {
       "id": "tsconfig",
@@ -8010,26 +8077,26 @@
       "source_location": "L59"
     },
     {
-      "id": "package_devdependencies_jsdom",
-      "label": "jsdom@^26.1.0",
+      "id": "package_devdependencies_husky",
+      "label": "husky@^9.1.7",
       "_origin": "ast",
       "community": 22,
       "community_name": "devDependencies",
       "file_type": "code",
-      "norm_label": "jsdom@^26.1.0",
+      "norm_label": "husky@^9.1.7",
       "source_file": "package.json",
-      "source_location": "L77"
+      "source_location": "L76"
     },
     {
-      "id": "package_devdependencies_prettier",
-      "label": "prettier@^3.9.10",
+      "id": "package_devdependencies_lint_staged",
+      "label": "lint-staged@^17.6.0",
       "_origin": "ast",
       "community": 22,
       "community_name": "devDependencies",
       "file_type": "code",
-      "norm_label": "prettier@^3.9.10",
+      "norm_label": "lint-staged@^17.6.0",
       "source_file": "package.json",
-      "source_location": "L79"
+      "source_location": "L78"
     },
     {
       "id": "package_devdependencies_remotion",
@@ -8043,37 +8110,15 @@
       "source_location": "L81"
     },
     {
-      "id": "package_devdependencies_remotion_shapes",
-      "label": "@remotion/shapes@^4.0.542",
+      "id": "package_devdependencies_remotion_cli",
+      "label": "@remotion/cli@^4.0.542",
       "_origin": "ast",
       "community": 22,
       "community_name": "devDependencies",
       "file_type": "code",
-      "norm_label": "@remotion/shapes@^4.0.542",
+      "norm_label": "@remotion/cli@^4.0.542",
       "source_file": "package.json",
-      "source_location": "L62"
-    },
-    {
-      "id": "package_devdependencies_tauri_apps_cli",
-      "label": "@tauri-apps/cli@^2.12.4",
-      "_origin": "ast",
-      "community": 22,
-      "community_name": "devDependencies",
-      "file_type": "code",
-      "norm_label": "@tauri-apps/cli@^2.12.4",
-      "source_file": "package.json",
-      "source_location": "L63"
-    },
-    {
-      "id": "package_devdependencies_testing_library_dom",
-      "label": "@testing-library/dom@^10.4.2",
-      "_origin": "ast",
-      "community": 22,
-      "community_name": "devDependencies",
-      "file_type": "code",
-      "norm_label": "@testing-library/dom@^10.4.2",
-      "source_file": "package.json",
-      "source_location": "L64"
+      "source_location": "L61"
     },
     {
       "id": "package_devdependencies_testing_library_react",
@@ -8087,15 +8132,37 @@
       "source_location": "L65"
     },
     {
-      "id": "package_devdependencies_types_react",
-      "label": "@types/react@^19.3.0",
+      "id": "package_devdependencies_types_chrome",
+      "label": "@types/chrome@^0.3.6",
       "_origin": "ast",
       "community": 22,
       "community_name": "devDependencies",
       "file_type": "code",
-      "norm_label": "@types/react@^19.3.0",
+      "norm_label": "@types/chrome@^0.3.6",
       "source_file": "package.json",
-      "source_location": "L68"
+      "source_location": "L66"
+    },
+    {
+      "id": "package_devdependencies_typescript",
+      "label": "typescript@^7.0.2",
+      "_origin": "ast",
+      "community": 22,
+      "community_name": "devDependencies",
+      "file_type": "code",
+      "norm_label": "typescript@^7.0.2",
+      "source_file": "package.json",
+      "source_location": "L82"
+    },
+    {
+      "id": "package_devdependencies_vite",
+      "label": "vite@^8.3.5",
+      "_origin": "ast",
+      "community": 22,
+      "community_name": "devDependencies",
+      "file_type": "code",
+      "norm_label": "vite@^8.3.5",
+      "source_file": "package.json",
+      "source_location": "L84"
     },
     {
       "id": "package_devdependencies_vitest",
@@ -8120,70 +8187,81 @@
       "source_location": "L86"
     },
     {
-      "id": "ref_jsdom",
-      "label": "jsdom",
+      "id": "package_devdependencies_vitest_coverage_v8",
+      "label": "@vitest/coverage-v8@^5.0.5",
       "_origin": "ast",
       "community": 22,
       "community_name": "devDependencies",
-      "file_type": "concept",
-      "norm_label": "jsdom",
+      "file_type": "code",
+      "norm_label": "@vitest/coverage-v8@^5.0.5",
       "source_file": "package.json",
-      "source_location": "L77"
+      "source_location": "L71"
     },
     {
-      "id": "ref_prettier",
-      "label": "prettier",
+      "id": "ref_husky",
+      "label": "husky",
       "_origin": "ast",
       "community": 22,
       "community_name": "devDependencies",
       "file_type": "concept",
-      "norm_label": "prettier",
+      "norm_label": "husky",
       "source_file": "package.json",
-      "source_location": "L79"
+      "source_location": "L76"
     },
     {
-      "id": "ref_remotion_shapes",
-      "label": "@remotion/shapes",
+      "id": "ref_lint_staged",
+      "label": "lint-staged",
       "_origin": "ast",
       "community": 22,
       "community_name": "devDependencies",
       "file_type": "concept",
-      "norm_label": "@remotion/shapes",
+      "norm_label": "lint-staged",
       "source_file": "package.json",
-      "source_location": "L62"
+      "source_location": "L78"
     },
     {
-      "id": "ref_tauri_apps_cli",
-      "label": "@tauri-apps/cli",
+      "id": "ref_remotion_cli",
+      "label": "@remotion/cli",
       "_origin": "ast",
       "community": 22,
       "community_name": "devDependencies",
       "file_type": "concept",
-      "norm_label": "@tauri-apps/cli",
+      "norm_label": "@remotion/cli",
       "source_file": "package.json",
-      "source_location": "L63"
+      "source_location": "L61"
     },
     {
-      "id": "ref_testing_library_dom",
-      "label": "@testing-library/dom",
+      "id": "ref_types_chrome",
+      "label": "@types/chrome",
       "_origin": "ast",
       "community": 22,
       "community_name": "devDependencies",
       "file_type": "concept",
-      "norm_label": "@testing-library/dom",
+      "norm_label": "@types/chrome",
       "source_file": "package.json",
-      "source_location": "L64"
+      "source_location": "L66"
     },
     {
-      "id": "ref_types_react",
-      "label": "@types/react",
+      "id": "ref_typescript",
+      "label": "typescript",
       "_origin": "ast",
       "community": 22,
       "community_name": "devDependencies",
       "file_type": "concept",
-      "norm_label": "@types/react",
+      "norm_label": "typescript",
       "source_file": "package.json",
-      "source_location": "L68"
+      "source_location": "L82"
+    },
+    {
+      "id": "ref_vite",
+      "label": "vite",
+      "_origin": "ast",
+      "community": 22,
+      "community_name": "devDependencies",
+      "file_type": "concept",
+      "norm_label": "vite",
+      "source_file": "package.json",
+      "source_location": "L84"
     },
     {
       "id": "ref_vitest_canvas_mock",
@@ -8195,6 +8273,17 @@
       "norm_label": "vitest-canvas-mock",
       "source_file": "package.json",
       "source_location": "L86"
+    },
+    {
+      "id": "ref_vitest_coverage_v8",
+      "label": "@vitest/coverage-v8",
+      "_origin": "ast",
+      "community": 22,
+      "community_name": "devDependencies",
+      "file_type": "concept",
+      "norm_label": "@vitest/coverage-v8",
+      "source_file": "package.json",
+      "source_location": "L71"
     },
     {
       "id": "src_desktop_overlay",
@@ -8404,94 +8493,6 @@
       "norm_label": "root",
       "source_file": "src/desktop/Home.tsx",
       "source_location": "L862"
-    },
-    {
-      "id": "src_editor",
-      "label": "Editor.tsx",
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "editor.tsx",
-      "source_file": "src/Editor.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_editor_colors",
-      "label": "COLORS",
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "colors",
-      "source_file": "src/Editor.tsx",
-      "source_location": "L105"
-    },
-    {
-      "id": "src_editor_empty",
-      "label": "EMPTY",
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "empty",
-      "source_file": "src/Editor.tsx",
-      "source_location": "L121"
-    },
-    {
-      "id": "src_editor_root",
-      "label": "root",
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "root",
-      "source_file": "src/Editor.tsx",
-      "source_location": "L1715"
-    },
-    {
-      "id": "src_editor_size_names",
-      "label": "SIZE_NAMES",
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "size_names",
-      "source_file": "src/Editor.tsx",
-      "source_location": "L120"
-    },
-    {
-      "id": "src_editor_size_steps",
-      "label": "SIZE_STEPS",
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "size_steps",
-      "source_file": "src/Editor.tsx",
-      "source_location": "L114"
-    },
-    {
-      "id": "src_editor_tools",
-      "label": "TOOLS",
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "tools",
-      "source_file": "src/Editor.tsx",
-      "source_location": "L92"
-    },
-    {
-      "id": "src_history",
-      "label": "History.tsx",
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Popup.tsx",
-      "file_type": "code",
-      "norm_label": "history.tsx",
-      "source_file": "src/History.tsx",
-      "source_location": "L1"
     },
     {
       "id": "src_popup",
@@ -8923,6 +8924,17 @@
       "source_location": "L123"
     },
     {
+      "id": "item",
+      "label": "Item",
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "Interactive Editor Canvas",
+      "file_type": "code",
+      "norm_label": "item",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "src_tauri_src_capture_is_wayland",
       "label": "is_wayland()",
       "_origin": "ast",
@@ -8943,6 +8955,28 @@
       "norm_label": "copy_text()",
       "source_file": "src-tauri/src/lib.rs",
       "source_location": "L228"
+    },
+    {
+      "id": "src_tauri_src_lib_dock_follows_visible_main_and_editor_windows",
+      "label": "dock_follows_visible_main_and_editor_windows()",
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "Interactive Editor Canvas",
+      "file_type": "code",
+      "norm_label": "dock_follows_visible_main_and_editor_windows()",
+      "source_file": "src-tauri/src/lib.rs",
+      "source_location": "L893"
+    },
+    {
+      "id": "src_tauri_src_lib_dock_visible",
+      "label": "dock_visible()",
+      "_origin": "ast",
+      "community": 29,
+      "community_name": "Interactive Editor Canvas",
+      "file_type": "code",
+      "norm_label": "dock_visible()",
+      "source_file": "src-tauri/src/lib.rs",
+      "source_location": "L73"
     },
     {
       "id": "src_tauri_src_lib_hide_main",
@@ -9077,17 +9111,6 @@
       "source_location": "L1"
     },
     {
-      "id": "src_tauri_src_capture_capture_screen",
-      "label": "capture_screen()",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "capture.rs",
-      "file_type": "code",
-      "norm_label": "capture_screen()",
-      "source_file": "src-tauri/src/capture.rs",
-      "source_location": "L170"
-    },
-    {
       "id": "src_tauri_src_capture_centre_point",
       "label": "centre_point()",
       "_origin": "ast",
@@ -9132,28 +9155,6 @@
       "source_location": "L198"
     },
     {
-      "id": "src_tauri_src_capture_encode_png",
-      "label": "encode_png()",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "capture.rs",
-      "file_type": "code",
-      "norm_label": "encode_png()",
-      "source_file": "src-tauri/src/capture.rs",
-      "source_location": "L65"
-    },
-    {
-      "id": "src_tauri_src_capture_encodes_a_png",
-      "label": "encodes_a_png()",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "capture.rs",
-      "file_type": "code",
-      "norm_label": "encodes_a_png()",
-      "source_file": "src-tauri/src/capture.rs",
-      "source_location": "L232"
-    },
-    {
       "id": "src_tauri_src_capture_err",
       "label": "err()",
       "_origin": "ast",
@@ -9176,6 +9177,17 @@
       "source_location": "L238"
     },
     {
+      "id": "src_tauri_src_capture_monitor_area",
+      "label": "monitor_area()",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "capture.rs",
+      "file_type": "code",
+      "norm_label": "monitor_area()",
+      "source_file": "src-tauri/src/capture.rs",
+      "source_location": "L89"
+    },
+    {
       "id": "src_tauri_src_capture_monitor_at_cursor",
       "label": "monitor_at_cursor()",
       "_origin": "ast",
@@ -9185,17 +9197,6 @@
       "norm_label": "monitor_at_cursor()",
       "source_file": "src-tauri/src/capture.rs",
       "source_location": "L100"
-    },
-    {
-      "id": "src_tauri_src_capture_portal_capture",
-      "label": "portal_capture()",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "capture.rs",
-      "file_type": "code",
-      "norm_label": "portal_capture()",
-      "source_file": "src-tauri/src/capture.rs",
-      "source_location": "L143"
     },
     {
       "id": "src_tauri_src_capture_r",
@@ -9231,17 +9232,6 @@
       "source_location": "L221"
     },
     {
-      "id": "src_tauri_src_capture_rs_apphandle",
-      "label": "AppHandle",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "capture.rs",
-      "file_type": "code",
-      "norm_label": "apphandle",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
       "id": "src_tauri_src_capture_rs_monitor",
       "label": "Monitor",
       "_origin": "ast",
@@ -9249,17 +9239,6 @@
       "community_name": "capture.rs",
       "file_type": "code",
       "norm_label": "monitor",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "src_tauri_src_capture_rs_rgbaimage",
-      "label": "RgbaImage",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "capture.rs",
-      "file_type": "code",
-      "norm_label": "rgbaimage",
       "source_file": "",
       "source_location": ""
     },
@@ -9275,17 +9254,6 @@
       "source_location": "L208"
     },
     {
-      "id": "src_tauri_src_capture_store",
-      "label": "store()",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "capture.rs",
-      "file_type": "code",
-      "norm_label": "store()",
-      "source_file": "src-tauri/src/capture.rs",
-      "source_location": "L137"
-    },
-    {
       "id": "src_tauri_src_capture_to_pixels",
       "label": "to_pixels()",
       "_origin": "ast",
@@ -9295,6 +9263,17 @@
       "norm_label": "to_pixels()",
       "source_file": "src-tauri/src/capture.rs",
       "source_location": "L49"
+    },
+    {
+      "id": "src_tauri_src_capture_unit_scale",
+      "label": "unit_scale()",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "capture.rs",
+      "file_type": "code",
+      "norm_label": "unit_scale()",
+      "source_file": "src-tauri/src/capture.rs",
+      "source_location": "L80"
     },
     {
       "id": "src_tauri_src_capture_wayland_session",
@@ -9352,15 +9331,15 @@
       "source_location": "L5"
     },
     {
-      "id": "package_devdependencies_vitest_coverage_v8",
-      "label": "@vitest/coverage-v8@^5.0.5",
+      "id": "package_devdependencies_vitejs_plugin_react",
+      "label": "@vitejs/plugin-react@^6.1.2",
       "_origin": "ast",
       "community": 30,
       "community_name": "Package Module",
       "file_type": "code",
-      "norm_label": "@vitest/coverage-v8@^5.0.5",
+      "norm_label": "@vitejs/plugin-react@^6.1.2",
       "source_file": "package.json",
-      "source_location": "L71"
+      "source_location": "L70"
     },
     {
       "id": "package_engines",
@@ -9484,37 +9463,15 @@
       "source_location": "L3"
     },
     {
-      "id": "ref_vitest_coverage_v8",
-      "label": "@vitest/coverage-v8",
+      "id": "ref_vitejs_plugin_react",
+      "label": "@vitejs/plugin-react",
       "_origin": "ast",
       "community": 30,
       "community_name": "Package Module",
       "file_type": "concept",
-      "norm_label": "@vitest/coverage-v8",
+      "norm_label": "@vitejs/plugin-react",
       "source_file": "package.json",
-      "source_location": "L71"
-    },
-    {
-      "id": "src_tauri_src_capture_monitor_area",
-      "label": "monitor_area()",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "Interactive Editor Canvas",
-      "file_type": "code",
-      "norm_label": "monitor_area()",
-      "source_file": "src-tauri/src/capture.rs",
-      "source_location": "L89"
-    },
-    {
-      "id": "src_tauri_src_capture_unit_scale",
-      "label": "unit_scale()",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "Interactive Editor Canvas",
-      "file_type": "code",
-      "norm_label": "unit_scale()",
-      "source_file": "src-tauri/src/capture.rs",
-      "source_location": "L80"
+      "source_location": "L70"
     },
     {
       "id": "src_tauri_src_lib_apply_liquid_glass",
@@ -9957,6 +9914,28 @@
       "source_location": "L46"
     },
     {
+      "id": "package_dependencies_driver_js",
+      "label": "driver.js@^1.10.2",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "Live Text OCR Engine",
+      "file_type": "code",
+      "norm_label": "driver.js@^1.10.2",
+      "source_file": "package.json",
+      "source_location": "L53"
+    },
+    {
+      "id": "package_dependencies_pdfjs_dist",
+      "label": "pdfjs-dist@^6.5.438",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "Live Text OCR Engine",
+      "file_type": "code",
+      "norm_label": "pdfjs-dist@^6.5.438",
+      "source_file": "package.json",
+      "source_location": "L54"
+    },
+    {
       "id": "package_dependencies_react",
       "label": "react@^19.3.1",
       "_origin": "ast",
@@ -10054,6 +10033,28 @@
       "norm_label": "@tesseract.js-data/eng@^1.0.0",
       "source_file": "package.json",
       "source_location": "L52"
+    },
+    {
+      "id": "ref_driver_js",
+      "label": "driver.js",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "Live Text OCR Engine",
+      "file_type": "concept",
+      "norm_label": "driver.js",
+      "source_file": "package.json",
+      "source_location": "L53"
+    },
+    {
+      "id": "ref_pdfjs_dist",
+      "label": "pdfjs-dist",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "Live Text OCR Engine",
+      "file_type": "concept",
+      "norm_label": "pdfjs-dist",
+      "source_file": "package.json",
+      "source_location": "L54"
     },
     {
       "id": "ref_tauri_apps_plugin_autostart",
@@ -10617,17 +10618,6 @@
       "source_location": "L249"
     },
     {
-      "id": "src_tauri_src_selection_finish_selection",
-      "label": "finish_selection()",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "selection.rs",
-      "file_type": "code",
-      "norm_label": "finish_selection()",
-      "source_file": "src-tauri/src/selection.rs",
-      "source_location": "L484"
-    },
-    {
       "id": "src_tauri_src_selection_keeps_windows_overlapping_the_monitor",
       "label": "keeps_windows_overlapping_the_monitor()",
       "_origin": "ast",
@@ -10683,28 +10673,6 @@
       "source_location": "L87"
     },
     {
-      "id": "src_tauri_src_selection_resolve_window_image",
-      "label": "resolve_window_image()",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "selection.rs",
-      "file_type": "code",
-      "norm_label": "resolve_window_image()",
-      "source_file": "src-tauri/src/selection.rs",
-      "source_location": "L510"
-    },
-    {
-      "id": "src_tauri_src_selection_resolves_window_image_using_fallback_when_standalone_missing",
-      "label": "resolves_window_image_using_fallback_when_standalone_missing()",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "selection.rs",
-      "file_type": "code",
-      "norm_label": "resolves_window_image_using_fallback_when_standalone_missing()",
-      "source_file": "src-tauri/src/selection.rs",
-      "source_location": "L592"
-    },
-    {
       "id": "src_tauri_src_selection_rs_mutex",
       "label": "Mutex",
       "_origin": "ast",
@@ -10712,17 +10680,6 @@
       "community_name": "selection.rs",
       "file_type": "code",
       "norm_label": "mutex",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "src_tauri_src_selection_rs_rect",
-      "label": "Rect",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "selection.rs",
-      "file_type": "code",
-      "norm_label": "rect",
       "source_file": "",
       "source_location": ""
     },
@@ -10793,28 +10750,6 @@
       "source_location": "L268"
     },
     {
-      "id": "test_chrome",
-      "label": "test/Chrome.ts",
-      "_origin": "ast",
-      "community": 40,
-      "community_name": "test/Chrome.ts",
-      "file_type": "code",
-      "norm_label": "test/chrome.ts",
-      "source_file": "test/Chrome.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "test_chrome_png_data_url",
-      "label": "PNG_DATA_URL",
-      "_origin": "ast",
-      "community": 40,
-      "community_name": "test/Chrome.ts",
-      "file_type": "code",
-      "norm_label": "png_data_url",
-      "source_file": "test/Chrome.ts",
-      "source_location": "L55"
-    },
-    {
       "id": "test_setup",
       "label": "Setup.ts",
       "_origin": "ast",
@@ -10837,37 +10772,48 @@
       "source_location": "L12"
     },
     {
-      "id": "test_unit_lib_capturesound_test",
-      "label": "CaptureSound.test.ts",
+      "id": "test_unit_desktop_capturepage_test",
+      "label": "CapturePage.test.tsx",
       "_origin": "ast",
       "community": 40,
       "community_name": "test/Chrome.ts",
       "file_type": "code",
-      "norm_label": "capturesound.test.ts",
-      "source_file": "test/unit/lib/CaptureSound.test.ts",
+      "norm_label": "capturepage.test.tsx",
+      "source_file": "test/unit/desktop/CapturePage.test.tsx",
       "source_location": "L1"
     },
     {
-      "id": "test_unit_offscreen_test",
-      "label": "Offscreen.test.ts",
+      "id": "test_unit_desktop_capturepage_test_mockshortcuts",
+      "label": "mockShortcuts",
       "_origin": "ast",
       "community": 40,
       "community_name": "test/Chrome.ts",
       "file_type": "code",
-      "norm_label": "offscreen.test.ts",
-      "source_file": "test/unit/Offscreen.test.ts",
+      "norm_label": "mockshortcuts",
+      "source_file": "test/unit/desktop/CapturePage.test.tsx",
+      "source_location": "L7"
+    },
+    {
+      "id": "test_unit_desktop_editor_test",
+      "label": "desktop/Editor.test.tsx",
+      "_origin": "ast",
+      "community": 40,
+      "community_name": "test/Chrome.ts",
+      "file_type": "code",
+      "norm_label": "desktop/editor.test.tsx",
+      "source_file": "test/unit/desktop/Editor.test.tsx",
       "source_location": "L1"
     },
     {
-      "id": "test_unit_offscreen_test_playcapturesound",
-      "label": "playCaptureSound",
+      "id": "test_unit_desktop_editor_test_platform",
+      "label": "platform",
       "_origin": "ast",
       "community": 40,
       "community_name": "test/Chrome.ts",
       "file_type": "code",
-      "norm_label": "playcapturesound",
-      "source_file": "test/unit/Offscreen.test.ts",
-      "source_location": "L4"
+      "norm_label": "platform",
+      "source_file": "test/unit/desktop/Editor.test.tsx",
+      "source_location": "L15"
     },
     {
       "id": "test_unit_popup_test",
@@ -10881,6 +10827,17 @@
       "source_location": "L1"
     },
     {
+      "id": "ref_testing_library_react",
+      "label": "@testing-library/react",
+      "_origin": "ast",
+      "community": 40,
+      "community_name": "test/Chrome.ts",
+      "file_type": "concept",
+      "norm_label": "@testing-library/react",
+      "source_file": "package.json",
+      "source_location": "L65"
+    },
+    {
       "id": "ref_vitest",
       "label": "vitest",
       "_origin": "ast",
@@ -10892,37 +10849,125 @@
       "source_location": "L85"
     },
     {
-      "id": "item",
-      "label": "Item",
+      "id": "src_editor",
+      "label": "Editor.tsx",
       "_origin": "ast",
       "community": 41,
-      "community_name": "dock_visible",
+      "community_name": "Editor.tsx",
       "file_type": "code",
-      "norm_label": "item",
-      "source_file": "",
-      "source_location": ""
+      "norm_label": "editor.tsx",
+      "source_file": "src/Editor.tsx",
+      "source_location": "L1"
     },
     {
-      "id": "src_tauri_src_lib_dock_follows_visible_main_and_editor_windows",
-      "label": "dock_follows_visible_main_and_editor_windows()",
+      "id": "src_editor_colors",
+      "label": "COLORS",
       "_origin": "ast",
       "community": 41,
-      "community_name": "dock_visible",
+      "community_name": "Editor.tsx",
       "file_type": "code",
-      "norm_label": "dock_follows_visible_main_and_editor_windows()",
-      "source_file": "src-tauri/src/lib.rs",
-      "source_location": "L893"
+      "norm_label": "colors",
+      "source_file": "src/Editor.tsx",
+      "source_location": "L105"
     },
     {
-      "id": "src_tauri_src_lib_dock_visible",
-      "label": "dock_visible()",
+      "id": "src_editor_draw",
+      "label": "Draw.ts",
       "_origin": "ast",
       "community": 41,
-      "community_name": "dock_visible",
+      "community_name": "Editor.tsx",
       "file_type": "code",
-      "norm_label": "dock_visible()",
-      "source_file": "src-tauri/src/lib.rs",
-      "source_location": "L73"
+      "norm_label": "draw.ts",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_editor_draw_handle_cursor",
+      "label": "HANDLE_CURSOR",
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "handle_cursor",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L19"
+    },
+    {
+      "id": "src_editor_draw_handles",
+      "label": "HANDLES",
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "handles",
+      "source_file": "src/editor/Draw.ts",
+      "source_location": "L18"
+    },
+    {
+      "id": "src_editor_empty",
+      "label": "EMPTY",
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "empty",
+      "source_file": "src/Editor.tsx",
+      "source_location": "L121"
+    },
+    {
+      "id": "src_editor_root",
+      "label": "root",
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "root",
+      "source_file": "src/Editor.tsx",
+      "source_location": "L1715"
+    },
+    {
+      "id": "src_editor_size_names",
+      "label": "SIZE_NAMES",
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "size_names",
+      "source_file": "src/Editor.tsx",
+      "source_location": "L120"
+    },
+    {
+      "id": "src_editor_size_steps",
+      "label": "SIZE_STEPS",
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "size_steps",
+      "source_file": "src/Editor.tsx",
+      "source_location": "L114"
+    },
+    {
+      "id": "src_editor_tools",
+      "label": "TOOLS",
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "tools",
+      "source_file": "src/Editor.tsx",
+      "source_location": "L92"
+    },
+    {
+      "id": "test_unit_editor_draw_test",
+      "label": "Draw.test.ts",
+      "_origin": "ast",
+      "community": 41,
+      "community_name": "Editor.tsx",
+      "file_type": "code",
+      "norm_label": "draw.test.ts",
+      "source_file": "test/unit/editor/Draw.test.ts",
+      "source_location": "L1"
     },
     {
       "id": "scripts_bumpversion",
@@ -12291,226 +12336,6 @@
       "source_location": "L1"
     },
     {
-      "id": "src_editor_draw",
-      "label": "Draw.ts",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "draw.ts",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_editor_draw_handle_cursor",
-      "label": "HANDLE_CURSOR",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "handle_cursor",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L19"
-    },
-    {
-      "id": "src_editor_draw_handles",
-      "label": "HANDLES",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "handles",
-      "source_file": "src/editor/Draw.ts",
-      "source_location": "L18"
-    },
-    {
-      "id": "src_lib_export",
-      "label": "Export.ts",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "export.ts",
-      "source_file": "src/lib/Export.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_lib_export_test",
-      "label": "src/lib/Export.test.ts",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "src/lib/export.test.ts",
-      "source_file": "src/lib/Export.test.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_lib_export_test_jpeg",
-      "label": "jpeg",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "jpeg",
-      "source_file": "src/lib/Export.test.ts",
-      "source_location": "L15"
-    },
-    {
-      "id": "src_lib_export_win_ansi",
-      "label": "WIN_ANSI",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "win_ansi",
-      "source_file": "src/lib/Export.ts",
-      "source_location": "L52"
-    },
-    {
-      "id": "src_platform_chrome",
-      "label": "platform/Chrome.ts",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "platform/chrome.ts",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_platform_chrome_capture_hint",
-      "label": "CAPTURE_HINT",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "capture_hint",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L11"
-    },
-    {
-      "id": "src_platform_chrome_capture_modes",
-      "label": "CAPTURE_MODES",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "capture_modes",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L4"
-    },
-    {
-      "id": "src_platform_chrome_no_url_label",
-      "label": "NO_URL_LABEL",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "no_url_label",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L19"
-    },
-    {
-      "id": "src_platform_chrome_save_png_label",
-      "label": "SAVE_PNG_LABEL",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "save_png_label",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L20"
-    },
-    {
-      "id": "src_platform_chrome_saved_toast",
-      "label": "SAVED_TOAST",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "saved_toast",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L21"
-    },
-    {
-      "id": "src_platform_chrome_search_placeholder",
-      "label": "SEARCH_PLACEHOLDER",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "search_placeholder",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L22"
-    },
-    {
-      "id": "src_platform_chrome_shortcut_hints",
-      "label": "SHORTCUT_HINTS",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "shortcut_hints",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L13"
-    },
-    {
-      "id": "src_platform_chrome_supports_upload",
-      "label": "SUPPORTS_UPLOAD",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "supports_upload",
-      "source_file": "src/platform/Chrome.ts",
-      "source_location": "L3"
-    },
-    {
-      "id": "test_unit_editor_draw_test",
-      "label": "Draw.test.ts",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "draw.test.ts",
-      "source_file": "test/unit/editor/Draw.test.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "test_unit_lib_export_test",
-      "label": "unit/lib/Export.test.ts",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "unit/lib/export.test.ts",
-      "source_file": "test/unit/lib/Export.test.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "test_unit_lib_export_test_jpeg",
-      "label": "jpeg",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "jpeg",
-      "source_file": "test/unit/lib/Export.test.ts",
-      "source_location": "L15"
-    },
-    {
-      "id": "test_unit_platform_chromeplatform_test",
-      "label": "ChromePlatform.test.ts",
-      "_origin": "ast",
-      "community": 58,
-      "community_name": "Editor",
-      "file_type": "code",
-      "norm_label": "chromeplatform.test.ts",
-      "source_file": "test/unit/platform/ChromePlatform.test.ts",
-      "source_location": "L1"
-    },
-    {
       "id": "scripts_changed",
       "label": "Changed.mjs",
       "_origin": "ast",
@@ -12553,6 +12378,17 @@
       "norm_label": "neither",
       "source_file": "scripts/Changed.mjs",
       "source_location": "L32"
+    },
+    {
+      "id": "image",
+      "label": "Image",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "Clipboardext Module",
+      "file_type": "code",
+      "norm_label": "image",
+      "source_file": "",
+      "source_location": ""
     },
     {
       "id": "src_tauri_src_lib",
@@ -12608,28 +12444,6 @@
       "norm_label": "capture_arg()",
       "source_file": "src-tauri/src/lib.rs",
       "source_location": "L46"
-    },
-    {
-      "id": "src_tauri_src_lib_cgpreflightscreencaptureaccess",
-      "label": "CGPreflightScreenCaptureAccess()",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "Clipboardext Module",
-      "file_type": "code",
-      "norm_label": "cgpreflightscreencaptureaccess()",
-      "source_file": "src-tauri/src/lib.rs",
-      "source_location": "L349"
-    },
-    {
-      "id": "src_tauri_src_lib_cgrequestscreencaptureaccess",
-      "label": "CGRequestScreenCaptureAccess()",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "Clipboardext Module",
-      "file_type": "code",
-      "norm_label": "cgrequestscreencaptureaccess()",
-      "source_file": "src-tauri/src/lib.rs",
-      "source_location": "L350"
     },
     {
       "id": "src_tauri_src_lib_default_shortcuts_parse",
@@ -12720,15 +12534,15 @@
       "source_location": "L860"
     },
     {
-      "id": "src_tauri_src_lib_screen_access",
-      "label": "screen_access()",
+      "id": "src_tauri_src_lib_set_tray_icon",
+      "label": "set_tray_icon()",
       "_origin": "ast",
       "community": 6,
       "community_name": "Clipboardext Module",
       "file_type": "code",
-      "norm_label": "screen_access()",
+      "norm_label": "set_tray_icon()",
       "source_file": "src-tauri/src/lib.rs",
-      "source_location": "L355"
+      "source_location": "L391"
     },
     {
       "id": "src_tauri_src_lib_tray_icons",
@@ -12740,6 +12554,28 @@
       "norm_label": "tray_icons",
       "source_file": "src-tauri/src/lib.rs",
       "source_location": "L31"
+    },
+    {
+      "id": "src_tauri_src_lib_white_tray_icon",
+      "label": "white_tray_icon()",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "Clipboardext Module",
+      "file_type": "code",
+      "norm_label": "white_tray_icon()",
+      "source_file": "src-tauri/src/lib.rs",
+      "source_location": "L379"
+    },
+    {
+      "id": "src_tauri_src_lib_white_tray_icon_is_white_on_transparent_background",
+      "label": "white_tray_icon_is_white_on_transparent_background()",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "Clipboardext Module",
+      "file_type": "code",
+      "norm_label": "white_tray_icon_is_white_on_transparent_background()",
+      "source_file": "src-tauri/src/lib.rs",
+      "source_location": "L918"
     },
     {
       "id": "husky_post_commit",
@@ -13186,17 +13022,6 @@
       "source_location": "L1"
     },
     {
-      "id": "test_setup_defaultbitmap",
-      "label": "defaultBitmap",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": "defaultbitmap",
-      "source_file": "test/Setup.ts",
-      "source_location": "L13"
-    },
-    {
       "id": "test_unit_clipboard_test",
       "label": "Clipboard.test.ts",
       "_origin": "ast",
@@ -13208,36 +13033,14 @@
       "source_location": "L1"
     },
     {
-      "id": "test_unit_desktop_editor_test",
-      "label": "desktop/Editor.test.tsx",
+      "id": "test_unit_desktop_capture_test",
+      "label": "Capture.test.ts",
       "_origin": "ast",
       "community": 7,
       "community_name": "Db.ts",
       "file_type": "code",
-      "norm_label": "desktop/editor.test.tsx",
-      "source_file": "test/unit/desktop/Editor.test.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "test_unit_desktop_editor_test_platform",
-      "label": "platform",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": "platform",
-      "source_file": "test/unit/desktop/Editor.test.tsx",
-      "source_location": "L15"
-    },
-    {
-      "id": "test_unit_editor_test",
-      "label": "unit/Editor.test.tsx",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Db.ts",
-      "file_type": "code",
-      "norm_label": "unit/editor.test.tsx",
-      "source_file": "test/unit/Editor.test.tsx",
+      "norm_label": "capture.test.ts",
+      "source_file": "test/unit/desktop/Capture.test.ts",
       "source_location": "L1"
     },
     {
@@ -13507,26 +13310,191 @@
       "source_location": "L1"
     },
     {
-      "id": "package_devdependencies_vitejs_plugin_react",
-      "label": "@vitejs/plugin-react@^6.1.2",
+      "id": "src_history",
+      "label": "History.tsx",
       "_origin": "ast",
       "community": 79,
-      "community_name": "@vitejs/plugin-react",
+      "community_name": "History.tsx",
       "file_type": "code",
-      "norm_label": "@vitejs/plugin-react@^6.1.2",
-      "source_file": "package.json",
-      "source_location": "L70"
+      "norm_label": "history.tsx",
+      "source_file": "src/History.tsx",
+      "source_location": "L1"
     },
     {
-      "id": "ref_vitejs_plugin_react",
-      "label": "@vitejs/plugin-react",
+      "id": "src_lib_export",
+      "label": "Export.ts",
       "_origin": "ast",
       "community": 79,
-      "community_name": "@vitejs/plugin-react",
-      "file_type": "concept",
-      "norm_label": "@vitejs/plugin-react",
-      "source_file": "package.json",
-      "source_location": "L70"
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "export.ts",
+      "source_file": "src/lib/Export.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_lib_export_test",
+      "label": "src/lib/Export.test.ts",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "src/lib/export.test.ts",
+      "source_file": "src/lib/Export.test.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_lib_export_test_jpeg",
+      "label": "jpeg",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "jpeg",
+      "source_file": "src/lib/Export.test.ts",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_lib_export_win_ansi",
+      "label": "WIN_ANSI",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "win_ansi",
+      "source_file": "src/lib/Export.ts",
+      "source_location": "L52"
+    },
+    {
+      "id": "src_platform_chrome",
+      "label": "platform/Chrome.ts",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "platform/chrome.ts",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_platform_chrome_capture_hint",
+      "label": "CAPTURE_HINT",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "capture_hint",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L11"
+    },
+    {
+      "id": "src_platform_chrome_capture_modes",
+      "label": "CAPTURE_MODES",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "capture_modes",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_platform_chrome_no_url_label",
+      "label": "NO_URL_LABEL",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "no_url_label",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L19"
+    },
+    {
+      "id": "src_platform_chrome_save_png_label",
+      "label": "SAVE_PNG_LABEL",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "save_png_label",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L20"
+    },
+    {
+      "id": "src_platform_chrome_saved_toast",
+      "label": "SAVED_TOAST",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "saved_toast",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L21"
+    },
+    {
+      "id": "src_platform_chrome_search_placeholder",
+      "label": "SEARCH_PLACEHOLDER",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "search_placeholder",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L22"
+    },
+    {
+      "id": "src_platform_chrome_shortcut_hints",
+      "label": "SHORTCUT_HINTS",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "shortcut_hints",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L13"
+    },
+    {
+      "id": "src_platform_chrome_supports_upload",
+      "label": "SUPPORTS_UPLOAD",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "supports_upload",
+      "source_file": "src/platform/Chrome.ts",
+      "source_location": "L3"
+    },
+    {
+      "id": "test_unit_lib_export_test",
+      "label": "unit/lib/Export.test.ts",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "unit/lib/export.test.ts",
+      "source_file": "test/unit/lib/Export.test.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "test_unit_lib_export_test_jpeg",
+      "label": "jpeg",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "jpeg",
+      "source_file": "test/unit/lib/Export.test.ts",
+      "source_location": "L15"
+    },
+    {
+      "id": "test_unit_platform_chromeplatform_test",
+      "label": "ChromePlatform.test.ts",
+      "_origin": "ast",
+      "community": 79,
+      "community_name": "History.tsx",
+      "file_type": "code",
+      "norm_label": "chromeplatform.test.ts",
+      "source_file": "test/unit/platform/ChromePlatform.test.ts",
+      "source_location": "L1"
     },
     {
       "id": "package_scripts",
@@ -13870,58 +13838,80 @@
       "source_location": "L181"
     },
     {
-      "id": "image",
-      "label": "Image",
+      "id": "test_chrome",
+      "label": "test/Chrome.ts",
       "_origin": "ast",
       "community": 81,
-      "community_name": "white_tray_icon",
+      "community_name": "test/Chrome.ts",
       "file_type": "code",
-      "norm_label": "image",
-      "source_file": "",
-      "source_location": ""
+      "norm_label": "test/chrome.ts",
+      "source_file": "test/Chrome.ts",
+      "source_location": "L1"
     },
     {
-      "id": "src_tauri_src_lib_set_tray_icon",
-      "label": "set_tray_icon()",
+      "id": "test_chrome_png_data_url",
+      "label": "PNG_DATA_URL",
       "_origin": "ast",
       "community": 81,
-      "community_name": "white_tray_icon",
+      "community_name": "test/Chrome.ts",
       "file_type": "code",
-      "norm_label": "set_tray_icon()",
-      "source_file": "src-tauri/src/lib.rs",
-      "source_location": "L391"
+      "norm_label": "png_data_url",
+      "source_file": "test/Chrome.ts",
+      "source_location": "L55"
     },
     {
-      "id": "src_tauri_src_lib_white_tray_icon",
-      "label": "white_tray_icon()",
+      "id": "test_unit_offscreen_test",
+      "label": "Offscreen.test.ts",
       "_origin": "ast",
       "community": 81,
-      "community_name": "white_tray_icon",
+      "community_name": "test/Chrome.ts",
       "file_type": "code",
-      "norm_label": "white_tray_icon()",
-      "source_file": "src-tauri/src/lib.rs",
-      "source_location": "L379"
+      "norm_label": "offscreen.test.ts",
+      "source_file": "test/unit/Offscreen.test.ts",
+      "source_location": "L1"
     },
     {
-      "id": "src_tauri_src_lib_white_tray_icon_is_white_on_transparent_background",
-      "label": "white_tray_icon_is_white_on_transparent_background()",
+      "id": "test_unit_offscreen_test_playcapturesound",
+      "label": "playCaptureSound",
       "_origin": "ast",
       "community": 81,
-      "community_name": "white_tray_icon",
+      "community_name": "test/Chrome.ts",
       "file_type": "code",
-      "norm_label": "white_tray_icon_is_white_on_transparent_background()",
-      "source_file": "src-tauri/src/lib.rs",
-      "source_location": "L918"
+      "norm_label": "playcapturesound",
+      "source_file": "test/unit/Offscreen.test.ts",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_desktop_editorglass",
+      "label": "EditorGlass.ts",
+      "_origin": "ast",
+      "community": 82,
+      "community_name": "@tauri-apps/api",
+      "file_type": "code",
+      "norm_label": "editorglass.ts",
+      "source_file": "src/desktop/EditorGlass.ts",
+      "source_location": "L1"
     },
     {
       "id": "src_desktop_updater",
       "label": "Updater.ts",
       "_origin": "ast",
       "community": 82,
-      "community_name": "Updater.ts",
+      "community_name": "@tauri-apps/api",
       "file_type": "code",
       "norm_label": "updater.ts",
       "source_file": "src/desktop/Updater.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "test_unit_desktop_editorglass_test",
+      "label": "EditorGlass.test.ts",
+      "_origin": "ast",
+      "community": 82,
+      "community_name": "@tauri-apps/api",
+      "file_type": "code",
+      "norm_label": "editorglass.test.ts",
+      "source_file": "test/unit/desktop/EditorGlass.test.ts",
       "source_location": "L1"
     },
     {
@@ -13929,7 +13919,7 @@
       "label": "Updater.test.ts",
       "_origin": "ast",
       "community": 82,
-      "community_name": "Updater.ts",
+      "community_name": "@tauri-apps/api",
       "file_type": "code",
       "norm_label": "updater.test.ts",
       "source_file": "test/unit/desktop/Updater.test.ts",
@@ -13940,7 +13930,7 @@
       "label": "@tauri-apps/api",
       "_origin": "ast",
       "community": 82,
-      "community_name": "Updater.ts",
+      "community_name": "@tauri-apps/api",
       "file_type": "concept",
       "norm_label": "@tauri-apps/api",
       "source_file": "package.json",
@@ -13951,7 +13941,7 @@
       "label": "@tauri-apps/plugin-process",
       "_origin": "ast",
       "community": 82,
-      "community_name": "Updater.ts",
+      "community_name": "@tauri-apps/api",
       "file_type": "concept",
       "norm_label": "@tauri-apps/plugin-process",
       "source_file": "package.json",
@@ -13962,7 +13952,7 @@
       "label": "@tauri-apps/plugin-updater",
       "_origin": "ast",
       "community": 82,
-      "community_name": "Updater.ts",
+      "community_name": "@tauri-apps/api",
       "file_type": "concept",
       "norm_label": "@tauri-apps/plugin-updater",
       "source_file": "package.json",
@@ -14013,14 +14003,14 @@
       "source_location": "L1"
     },
     {
-      "id": "test_unit_desktop_capture_test",
-      "label": "Capture.test.ts",
+      "id": "test_unit_lib_capturesound_test",
+      "label": "CaptureSound.test.ts",
       "_origin": "ast",
       "community": 84,
       "community_name": "Capture.ts",
       "file_type": "code",
-      "norm_label": "capture.test.ts",
-      "source_file": "test/unit/desktop/Capture.test.ts",
+      "norm_label": "capturesound.test.ts",
+      "source_file": "test/unit/lib/CaptureSound.test.ts",
       "source_location": "L1"
     },
     {
@@ -14046,48 +14036,103 @@
       "source_location": "L74"
     },
     {
-      "id": "src_desktop_editorglass",
-      "label": "EditorGlass.ts",
+      "id": "test_setup_defaultbitmap",
+      "label": "defaultBitmap",
       "_origin": "ast",
       "community": 86,
-      "community_name": "@tauri-apps/api",
+      "community_name": "unit/Editor.test.tsx",
       "file_type": "code",
-      "norm_label": "editorglass.ts",
-      "source_file": "src/desktop/EditorGlass.ts",
+      "norm_label": "defaultbitmap",
+      "source_file": "test/Setup.ts",
+      "source_location": "L13"
+    },
+    {
+      "id": "test_unit_editor_test",
+      "label": "unit/Editor.test.tsx",
+      "_origin": "ast",
+      "community": 86,
+      "community_name": "unit/Editor.test.tsx",
+      "file_type": "code",
+      "norm_label": "unit/editor.test.tsx",
+      "source_file": "test/unit/Editor.test.tsx",
       "source_location": "L1"
     },
     {
-      "id": "test_unit_desktop_editorglass_test",
-      "label": "EditorGlass.test.ts",
-      "_origin": "ast",
-      "community": 86,
-      "community_name": "@tauri-apps/api",
-      "file_type": "code",
-      "norm_label": "editorglass.test.ts",
-      "source_file": "test/unit/desktop/EditorGlass.test.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "package_devdependencies_husky",
-      "label": "husky@^9.1.7",
+      "id": "src_tauri_src_capture_capture_screen",
+      "label": "capture_screen()",
       "_origin": "ast",
       "community": 87,
-      "community_name": "husky@^9.1.7",
+      "community_name": "capture_screen",
       "file_type": "code",
-      "norm_label": "husky@^9.1.7",
-      "source_file": "package.json",
-      "source_location": "L76"
+      "norm_label": "capture_screen()",
+      "source_file": "src-tauri/src/capture.rs",
+      "source_location": "L170"
     },
     {
-      "id": "ref_husky",
-      "label": "husky",
+      "id": "src_tauri_src_capture_encode_png",
+      "label": "encode_png()",
       "_origin": "ast",
       "community": 87,
-      "community_name": "husky@^9.1.7",
-      "file_type": "concept",
-      "norm_label": "husky",
-      "source_file": "package.json",
-      "source_location": "L76"
+      "community_name": "capture_screen",
+      "file_type": "code",
+      "norm_label": "encode_png()",
+      "source_file": "src-tauri/src/capture.rs",
+      "source_location": "L65"
+    },
+    {
+      "id": "src_tauri_src_capture_encodes_a_png",
+      "label": "encodes_a_png()",
+      "_origin": "ast",
+      "community": 87,
+      "community_name": "capture_screen",
+      "file_type": "code",
+      "norm_label": "encodes_a_png()",
+      "source_file": "src-tauri/src/capture.rs",
+      "source_location": "L232"
+    },
+    {
+      "id": "src_tauri_src_capture_portal_capture",
+      "label": "portal_capture()",
+      "_origin": "ast",
+      "community": 87,
+      "community_name": "capture_screen",
+      "file_type": "code",
+      "norm_label": "portal_capture()",
+      "source_file": "src-tauri/src/capture.rs",
+      "source_location": "L143"
+    },
+    {
+      "id": "src_tauri_src_capture_rs_apphandle",
+      "label": "AppHandle",
+      "_origin": "ast",
+      "community": 87,
+      "community_name": "capture_screen",
+      "file_type": "code",
+      "norm_label": "apphandle",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "src_tauri_src_capture_rs_rgbaimage",
+      "label": "RgbaImage",
+      "_origin": "ast",
+      "community": 87,
+      "community_name": "capture_screen",
+      "file_type": "code",
+      "norm_label": "rgbaimage",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "src_tauri_src_capture_store",
+      "label": "store()",
+      "_origin": "ast",
+      "community": 87,
+      "community_name": "capture_screen",
+      "file_type": "code",
+      "norm_label": "store()",
+      "source_file": "src-tauri/src/capture.rs",
+      "source_location": "L137"
     },
     {
       "id": "pnpmfile",
@@ -14156,39 +14201,6 @@
       "source_location": "L7"
     },
     {
-      "id": "test_unit_desktop_capturepage_test",
-      "label": "CapturePage.test.tsx",
-      "_origin": "ast",
-      "community": 9,
-      "community_name": "CapturePage.tsx",
-      "file_type": "code",
-      "norm_label": "capturepage.test.tsx",
-      "source_file": "test/unit/desktop/CapturePage.test.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "test_unit_desktop_capturepage_test_mockshortcuts",
-      "label": "mockShortcuts",
-      "_origin": "ast",
-      "community": 9,
-      "community_name": "CapturePage.tsx",
-      "file_type": "code",
-      "norm_label": "mockshortcuts",
-      "source_file": "test/unit/desktop/CapturePage.test.tsx",
-      "source_location": "L7"
-    },
-    {
-      "id": "ref_testing_library_react",
-      "label": "@testing-library/react",
-      "_origin": "ast",
-      "community": 9,
-      "community_name": "CapturePage.tsx",
-      "file_type": "concept",
-      "norm_label": "@testing-library/react",
-      "source_file": "package.json",
-      "source_location": "L65"
-    },
-    {
       "id": "pkg_daguerre",
       "label": "daguerre",
       "_origin": "ast",
@@ -14239,6 +14251,30 @@
       "source_location": null
     },
     {
+      "id": "popup_html_root",
+      "label": "Popup HTML Host",
+      "_origin": "semantic",
+      "community": 106,
+      "community_name": "Popup HTML Host",
+      "file_type": "document",
+      "norm_label": "popup html host",
+      "rationale": "Mounting document for popup.html",
+      "source_file": "popup.html",
+      "source_location": "L1"
+    },
+    {
+      "id": "public_icons_icon_128",
+      "label": "Extension App Icon 128px",
+      "_origin": "semantic",
+      "community": 106,
+      "community_name": "Popup HTML Host",
+      "file_type": "image",
+      "norm_label": "extension app icon 128px",
+      "rationale": "Visual UI asset representing Extension App Icon 128px",
+      "source_file": "public/icons/icon-128.png",
+      "source_location": null
+    },
+    {
       "id": "readme_live_text_ocr",
       "label": "Live Text OCR & Searchable PDF",
       "_origin": "semantic",
@@ -14273,30 +14309,6 @@
       "rationale": "Mounting document for home.html",
       "source_file": "home.html",
       "source_location": "L1"
-    },
-    {
-      "id": "popup_html_root",
-      "label": "Popup HTML Host",
-      "_origin": "semantic",
-      "community": 13,
-      "community_name": "Home.tsx",
-      "file_type": "document",
-      "norm_label": "popup html host",
-      "rationale": "Mounting document for popup.html",
-      "source_file": "popup.html",
-      "source_location": "L1"
-    },
-    {
-      "id": "public_icons_icon_128",
-      "label": "Extension App Icon 128px",
-      "_origin": "semantic",
-      "community": 13,
-      "community_name": "Home.tsx",
-      "file_type": "image",
-      "norm_label": "extension app icon 128px",
-      "rationale": "Visual UI asset representing Extension App Icon 128px",
-      "source_file": "public/icons/icon-128.png",
-      "source_location": null
     },
     {
       "id": "store_desktop_4_settings",
@@ -14482,8 +14494,8 @@
       "id": "readme_annotation_suite",
       "label": "Annotation Suite",
       "_origin": "semantic",
-      "community": 58,
-      "community_name": "Editor",
+      "community": 41,
+      "community_name": "Editor.tsx",
       "file_type": "concept",
       "norm_label": "annotation suite",
       "rationale": "Vector annotation tools with arrow, text, blur, shapes, and zoom loupe",
@@ -14494,8 +14506,8 @@
       "id": "store_screenshots_1_annotate",
       "label": "Annotation Screenshot",
       "_origin": "semantic",
-      "community": 58,
-      "community_name": "Editor",
+      "community": 41,
+      "community_name": "Editor.tsx",
       "file_type": "image",
       "norm_label": "annotation screenshot",
       "rationale": "Visual UI asset representing Annotation Screenshot",
@@ -17208,7 +17220,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L166",
+      "source_location": "L168",
       "weight": 1.0
     },
     {
@@ -17220,7 +17232,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L173",
+      "source_location": "L180",
       "weight": 1.0
     },
     {
@@ -17232,7 +17244,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L174",
+      "source_location": "L181",
       "weight": 1.0
     },
     {
@@ -17244,7 +17256,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L175",
+      "source_location": "L182",
       "weight": 1.0
     },
     {
@@ -17256,7 +17268,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L176",
+      "source_location": "L183",
       "weight": 1.0
     },
     {
@@ -17268,48 +17280,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L192",
+      "source_location": "L199",
       "weight": 1.0
     },
     {
       "source": "src_background_capture",
       "target": "src_background_grab",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/Background.ts",
-      "source_location": "L201",
-      "weight": 1.0
-    },
-    {
-      "source": "src_background_capture",
-      "target": "src_background_capturefullpage",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/Background.ts",
-      "source_location": "L203",
-      "weight": 1.0
-    },
-    {
-      "source": "src_background_capture",
-      "target": "src_background_captureselection",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/Background.ts",
-      "source_location": "L204",
-      "weight": 1.0
-    },
-    {
-      "source": "src_background_capture",
-      "target": "src_lib_db_addshot",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -17321,6 +17297,42 @@
     },
     {
       "source": "src_background_capture",
+      "target": "src_background_capturefullpage",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/Background.ts",
+      "source_location": "L210",
+      "weight": 1.0
+    },
+    {
+      "source": "src_background_capture",
+      "target": "src_background_captureselection",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/Background.ts",
+      "source_location": "L211",
+      "weight": 1.0
+    },
+    {
+      "source": "src_background_capture",
+      "target": "src_lib_db_addshot",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/Background.ts",
+      "source_location": "L215",
+      "weight": 1.0
+    },
+    {
+      "source": "src_background_capture",
       "target": "src_background_copycapture",
       "relation": "calls",
       "_origin": "ast",
@@ -17328,7 +17340,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L214",
+      "source_location": "L221",
       "weight": 1.0
     },
     {
@@ -17340,7 +17352,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L435",
+      "source_location": "L463",
       "weight": 1.0
     },
     {
@@ -17352,7 +17364,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L441",
+      "source_location": "L469",
+      "weight": 1.0
+    },
+    {
+      "source": "src_background_capturealltabs",
+      "target": "src_background_capturefullpage",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/Background.ts",
+      "source_location": "L474",
       "weight": 1.0
     },
     {
@@ -17364,7 +17388,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L442",
+      "source_location": "L487",
       "weight": 1.0
     },
     {
@@ -17376,7 +17400,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L442",
+      "source_location": "L492",
       "weight": 1.0
     },
     {
@@ -17388,7 +17412,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L287",
+      "source_location": "L302",
       "weight": 1.0
     },
     {
@@ -17400,7 +17424,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L288",
+      "source_location": "L303",
       "weight": 1.0
     },
     {
@@ -17412,7 +17436,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L321",
+      "source_location": "L349",
       "weight": 1.0
     },
     {
@@ -17424,7 +17448,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L402",
+      "source_location": "L430",
       "weight": 1.0
     },
     {
@@ -17436,7 +17460,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L403",
+      "source_location": "L431",
       "weight": 1.0
     },
     {
@@ -17448,7 +17472,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L275",
+      "source_location": "L282",
       "weight": 1.0
     },
     {
@@ -17460,7 +17484,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L128",
+      "source_location": "L129",
       "weight": 1.0
     },
     {
@@ -17472,7 +17496,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L143",
+      "source_location": "L144",
       "weight": 1.0
     },
     {
@@ -17484,7 +17508,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L457",
+      "source_location": "L507",
       "weight": 1.0
     },
     {
@@ -20064,7 +20088,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Popup.tsx",
-      "source_location": "L123",
+      "source_location": "L125",
       "weight": 1.0
     },
     {
@@ -20076,7 +20100,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Popup.tsx",
-      "source_location": "L224",
+      "source_location": "L239",
       "weight": 1.0
     },
     {
@@ -20088,7 +20112,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Popup.tsx",
-      "source_location": "L231",
+      "source_location": "L246",
       "weight": 1.0
     },
     {
@@ -20100,7 +20124,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Popup.tsx",
-      "source_location": "L235",
+      "source_location": "L250",
       "weight": 1.0
     },
     {
@@ -22368,7 +22392,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Background.ts",
-      "source_location": "L155",
+      "source_location": "L156",
       "weight": 1.0
     },
     {
@@ -22668,7 +22692,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Popup.tsx",
-      "source_location": "L130",
+      "source_location": "L132",
       "weight": 1.0
     },
     {
@@ -22680,7 +22704,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/Popup.tsx",
-      "source_location": "L216",
+      "source_location": "L226",
+      "weight": 1.0
+    },
+    {
+      "source": "src_popup_popup",
+      "target": "src_popup_popup_changealltabsfullpage",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/Popup.tsx",
+      "source_location": "L231",
       "weight": 1.0
     },
     {
@@ -40975,7 +41011,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L102",
+      "source_location": "L103",
       "weight": 1.0
     },
     {
@@ -40986,7 +41022,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L125",
+      "source_location": "L126",
       "weight": 1.0
     },
     {
@@ -40997,7 +41033,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L139",
+      "source_location": "L140",
       "weight": 1.0
     },
     {
@@ -41008,7 +41044,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L146",
+      "source_location": "L147",
       "weight": 1.0
     },
     {
@@ -41041,7 +41077,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L243",
+      "source_location": "L250",
       "weight": 1.0
     },
     {
@@ -41052,7 +41088,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L272",
+      "source_location": "L279",
       "weight": 1.0
     },
     {
@@ -41063,7 +41099,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L283",
+      "source_location": "L290",
       "weight": 1.0
     },
     {
@@ -41079,28 +41115,6 @@
     },
     {
       "source": "src_background",
-      "target": "src_background_area",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/Background.ts",
-      "source_location": "L381",
-      "weight": 1.0
-    },
-    {
-      "source": "src_background",
-      "target": "src_background_captureselection",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/Background.ts",
-      "source_location": "L390",
-      "weight": 1.0
-    },
-    {
-      "source": "src_background",
       "target": "src_background_menu",
       "relation": "contains",
       "_origin": "ast",
@@ -41112,18 +41126,29 @@
     },
     {
       "source": "src_background",
-      "target": "src_background_capturealltabs",
+      "target": "src_background_area",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L426",
+      "source_location": "L409",
       "weight": 1.0
     },
     {
       "source": "src_background",
-      "target": "src_background_waitfortab",
+      "target": "src_background_captureselection",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/Background.ts",
+      "source_location": "L418",
+      "weight": 1.0
+    },
+    {
+      "source": "src_background",
+      "target": "src_background_capturealltabs",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -41134,13 +41159,24 @@
     },
     {
       "source": "src_background",
+      "target": "src_background_waitfortab",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/Background.ts",
+      "source_location": "L504",
+      "weight": 1.0
+    },
+    {
+      "source": "src_background",
       "target": "src_background_mountclipboardframe",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L467",
+      "source_location": "L517",
       "weight": 1.0
     },
     {
@@ -41151,7 +41187,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L489",
+      "source_location": "L539",
       "weight": 1.0
     },
     {
@@ -41162,7 +41198,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L494",
+      "source_location": "L544",
       "weight": 1.0
     },
     {
@@ -41173,7 +41209,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L507",
+      "source_location": "L557",
       "weight": 1.0
     },
     {
@@ -41184,7 +41220,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L533",
+      "source_location": "L583",
       "weight": 1.0
     },
     {
@@ -41195,7 +41231,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L567",
+      "source_location": "L617",
       "weight": 1.0
     },
     {
@@ -41206,7 +41242,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Background.ts",
-      "source_location": "L584",
+      "source_location": "L634",
       "weight": 1.0
     },
     {
@@ -43516,7 +43552,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/Popup.tsx",
-      "source_location": "L363",
+      "source_location": "L398",
       "weight": 1.0
     },
     {
@@ -47526,7 +47562,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/Background.ts",
-      "source_location": "L292",
+      "source_location": "L307",
       "weight": 1.0
     },
     {
@@ -47538,7 +47574,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/Background.ts",
-      "source_location": "L312",
+      "source_location": "L334",
       "weight": 1.0
     },
     {
@@ -47550,7 +47586,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/Background.ts",
-      "source_location": "L374",
+      "source_location": "L402",
       "weight": 1.0
     },
     {
@@ -47562,7 +47598,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/Background.ts",
-      "source_location": "L393",
+      "source_location": "L421",
       "weight": 1.0
     },
     {
@@ -47574,7 +47610,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/Background.ts",
-      "source_location": "L252",
+      "source_location": "L259",
       "weight": 1.0
     },
     {
@@ -47586,7 +47622,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "src/Background.ts",
-      "source_location": "L267",
+      "source_location": "L274",
       "weight": 1.0
     },
     {
@@ -48165,5 +48201,5 @@
       "source_file": "README.md"
     }
   ],
-  "built_at_commit": "b63dc37a2ad355a061bd91b67f7aa0a0652ca2f3"
+  "built_at_commit": "1e279455f1a3bd3e2259db90091cd79c966c025a"
 }

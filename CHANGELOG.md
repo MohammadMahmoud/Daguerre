@@ -4,6 +4,12 @@ All notable changes to Daguerre are listed here. The format follows [Keep a Chan
 
 New releases synchronize the desktop app and browser extension under one `vX.Y.Z` tag. `pnpm publish:release` turns the `## [Unreleased]` section below into `## [vX.Y.Z] - YYYY-MM-DD` (or generates Added, Fixed and Changed entries from commit messages), bumps version files locally as you, commits and tags `vX.Y.Z`, and pushes atomically to trigger Release CI, which uses that changelog section verbatim as the GitHub Release body. Earlier product-specific Desktop and Extension sections remain unchanged as historical records.
 
+## [Unreleased]
+
+### Added
+
+- Extension: added an **Entire page for all tabs** switch in the popup (persisted in local storage) so **All tabs** can scroll and stitch the full page of every capturable tab in the window instead of capturing only the visible area.
+
 ## [v1.1.4] - 2026-12-03
 
 ### Added

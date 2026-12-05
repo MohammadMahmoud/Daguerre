@@ -1,20 +1,20 @@
-# Graph Report - Daguerre (2026-12-03)
+# Graph Report - Daguerre (2026-12-05)
 
 ## Corpus Check
 
-- 136 files · ~111,741 words
+- 136 files · ~112,461 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 35 file(s) not represented in the graph (top: .toml 24, (none) 7, .plist 1)
 
 ## Summary
 
-- 1304 nodes · 2753 edges · 113 communities (75 shown, 38 thin omitted)
+- 1305 nodes · 2755 edges · 116 communities (79 shown, 37 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 55 edges (avg confidence: 0.85)
 - Token cost: 12,000 input · 3,500 output
 
 ## Graph Freshness
 
-- Built from commit: `b63dc37a`
+- Built from commit: `1e279455`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -61,7 +61,7 @@
 - Name Module
 - Release Ref Module
 - test/Chrome.ts
-- dock_visible
+- Editor.tsx
 - Bumpversion Module
 - Dependabot Automation
 - Chrome Extension Id Module
@@ -95,23 +95,26 @@
 - Definition Of Done Module
 - Home.test.tsx
 - desktop/Theme.ts
-- @vitejs/plugin-react
+- History.tsx
 - take_capture
-- white_tray_icon
-- Updater.ts
+- test/Chrome.ts
+- @tauri-apps/api
 - Background.test.ts
 - Capture.ts
 - fake-indexeddb
-- @tauri-apps/api
-- husky@^9.1.7
+- unit/Editor.test.tsx
+- capture_screen
 - Daguerre Module
-- lint-staged@^17.6.0
-- @remotion/cli@^4.0.542
-- @types/chrome@^0.3.6
+- Popup HTML Host
+- screen_access
+- jsdom@^26.1.0
 - @types/node@^26.6.5
 - @types/react-dom@^19.3.0
-- typescript@^7.0.2
-- vite
+- prettier@^3.9.10
+- @remotion/shapes@^4.0.542
+- @tauri-apps/cli@^2.12.4
+- @testing-library/dom@^10.4.2
+- @types/react@^19.3.0
 
 ## God Nodes (most connected - your core abstractions)
 
@@ -120,8 +123,8 @@
 3. `react` - 36 edges
 4. `Home()` - 35 edges
 5. `scripts` - 27 edges
-6. `remotion` - 25 edges
-7. `History()` - 25 edges
+6. `History()` - 25 edges
+7. `remotion` - 25 edges
 8. `THEME` - 21 edges
 9. `with` - 21 edges
 10. `addShot()` - 20 edges
@@ -147,12 +150,12 @@
 
 - **Capture and Edit Workflow** — readme_capture_engine, readme_annotation_suite, readme_live_text_ocr [INFERRED 0.95]
 
-## Communities (113 total, 38 thin omitted)
+## Communities (116 total, 37 thin omitted)
 
 ### Community 0 - "DocumentImport.ts"
 
-Cohesion: 0.11
-Nodes (24): pdfjs-dist@^6.5.438, pdfjs-dist, decodeViaImageElement(), DOCUMENT_ACCEPT, documentTitle(), drawToPng(), extensionOf(), formatImportSummary() (+16 more)
+Cohesion: 0.12
+Nodes (22): decodeViaImageElement(), DOCUMENT_ACCEPT, documentTitle(), drawToPng(), extensionOf(), formatImportSummary(), IMAGE_EXTENSIONS, IMAGE_MIME_TYPES (+14 more)
 
 ### Community 1 - "Product Promo Assets"
 
@@ -166,13 +169,13 @@ Nodes (43): action, default_icon, default_popup, default_title, background, serv
 
 ### Community 3 - "capture.rs"
 
-Cohesion: 0.12
-Nodes (20): capture_screen(), CaptureInfo, centre_point(), centre_point_converts_pixels_to_points(), clamps_to_the_capture(), detects_wayland_without_requiring_xdg_session_type(), encode_png(), encodes_a_png() (+12 more)
+Cohesion: 0.13
+Nodes (16): centre_point(), centre_point_converts_pixels_to_points(), clamps_to_the_capture(), detects_wayland_without_requiring_xdg_session_type(), err(), finds_the_monitor_under_the_pointer(), monitor_area(), monitor_at_cursor() (+8 more)
 
 ### Community 4 - "selection.rs"
 
-Cohesion: 0.14
-Nodes (16): activate_app(), cursor_point(), CursorPoint, finish_selection(), keeps_windows_overlapping_the_monitor(), maps_cursor_onto_monitor_units_only_when_inside(), overlay_frame(), overlay_info() (+8 more)
+Cohesion: 0.15
+Nodes (13): activate_app(), cursor_point(), CursorPoint, keeps_windows_overlapping_the_monitor(), maps_cursor_onto_monitor_units_only_when_inside(), overlay_frame(), overlay_info(), OverlayInfo (+5 more)
 
 ### Community 5 - "Tauri Application Configuration"
 
@@ -182,12 +185,12 @@ Nodes (34): app, macOSPrivateApi, security, windows, build, beforeBuildCommand, 
 ### Community 6 - "Clipboardext Module"
 
 Cohesion: 0.07
-Nodes (16): ACTIONS, allows_only_clean_https_external_urls(), args(), capture_arg(), CGPreflightScreenCaptureAccess(), CGRequestScreenCaptureAccess(), external_url(), open_external() (+8 more)
+Nodes (16): ACTIONS, allows_only_clean_https_external_urls(), args(), capture_arg(), external_url(), open_external(), PAGES, parse_theme_blend() (+8 more)
 
 ### Community 7 - "Db.ts"
 
-Cohesion: 0.12
-Nodes (23): Clipboard HTML Host, orderMultiPagePdfShots(), clearAll(), addShot(), clearShots(), Edits, getShot(), makeThumb() (+15 more)
+Cohesion: 0.19
+Nodes (15): Clipboard HTML Host, orderMultiPagePdfShots(), rename(), clearAll(), remove(), addShot(), clearShots(), deleteShots() (+7 more)
 
 ### Community 8 - "Remotion Video Generation"
 
@@ -196,8 +199,8 @@ Nodes (27): scripts, assets:capture, assets:generate, build, changelog:update, c
 
 ### Community 9 - "CapturePage.tsx"
 
-Cohesion: 0.19
-Nodes (11): Capture Engine, @testing-library/react, CapturePage(), DELAYS, MODES, when(), Shortcuts, Action (+3 more)
+Cohesion: 0.25
+Nodes (8): Capture Engine, CapturePage(), DELAYS, MODES, when(), Action, Desktop Capture Screenshot, Capture Modes Screenshot
 
 ### Community 10 - "Linux Wayland Portal Capture"
 
@@ -212,12 +215,12 @@ Nodes (20): Live Text OCR & Searchable PDF, tesseract.js, LiveTextLayer(), PdfIm
 ### Community 12 - "Extension Background Capture"
 
 Cohesion: 0.16
-Nodes (25): Area, capture(), captureAllTabs(), captureFullPage(), captureSelection(), COMMANDS, copyCapture(), ensureOffscreen() (+17 more)
+Nodes (26): Area, capture(), captureAllTabs(), captureFullPage(), captureSelection(), COMMANDS, copyCapture(), ensureOffscreen() (+18 more)
 
 ### Community 13 - "Home.tsx"
 
-Cohesion: 0.11
-Nodes (15): Home HTML Host, Popup HTML Host, Extension App Icon 128px, formatReleaseDate(), Home(), changeBlend(), copy(), loadThemeBlend() (+7 more)
+Cohesion: 0.18
+Nodes (8): Home HTML Host, Home(), changeBlend(), copy(), loadThemeBlend(), openEditor(), showThemeBlend(), copyPng()
 
 ### Community 14 - "Liquid Glass Desktop Theme"
 
@@ -226,8 +229,8 @@ Nodes (13): CAPTURE_HINT, CAPTURE_MODES, copyText(), downloadBlob(), guardClose(
 
 ### Community 15 - "Desktop Settings and Shortcuts"
 
-Cohesion: 0.18
-Nodes (18): SettingsPage(), record(), TRAY_ICONS, TrayIcon, UpdateButton(), updateMessage(), ACTION_LABELS, formatShortcut() (+10 more)
+Cohesion: 0.20
+Nodes (16): SettingsPage(), record(), TRAY_ICONS, TrayIcon, UpdateButton(), updateMessage(), ACTION_LABELS, formatShortcut() (+8 more)
 
 ### Community 16 - "Product Promo Assets"
 
@@ -236,13 +239,13 @@ Nodes (9): puppeteer-core@^25.16.0, puppeteer-core, rows, { total }, css, css, d
 
 ### Community 17 - "pick"
 
-Cohesion: 0.24
-Nodes (11): cancels_on_nothing_or_an_empty_region(), crop(), crops_a_region_in_capture_pixels(), Frame, frame(), pick(), Picked, Region (+3 more)
+Cohesion: 0.21
+Nodes (13): cancels_on_nothing_or_an_empty_region(), crop(), crops_a_region_in_capture_pixels(), finish_selection(), Frame, frame(), pick(), PickableWindow (+5 more)
 
 ### Community 18 - "select"
 
-Cohesion: 0.43
-Nodes (7): cancel(), close_overlays(), Kind, Region, Window, overlay_window(), select()
+Cohesion: 0.31
+Nodes (9): cancel(), close_overlays(), Kind, Region, Window, overlay_window(), resolve_window_image(), resolves_window_image_using_fallback_when_standalone_missing() (+1 more)
 
 ### Community 19 - "With Module"
 
@@ -251,8 +254,8 @@ Nodes (20): with, body_path, client-id, client-secret, extension-id, fail_on_unm
 
 ### Community 20 - "Interactive Editor Canvas"
 
-Cohesion: 0.15
-Nodes (16): driver.js@^1.10.2, driver.js, createSample(), DEMO_SHAPES, EDITOR_STATES, getTarget(), Preview, ProductTour() (+8 more)
+Cohesion: 0.16
+Nodes (15): createSample(), DEMO_SHAPES, EDITOR_STATES, getTarget(), Preview, ProductTour(), STEPS, syncPopoverTheme() (+7 more)
 
 ### Community 21 - "Tsconfig Module"
 
@@ -261,8 +264,8 @@ Nodes (19): compilerOptions, allowImportingTsExtensions, allowJs, isolatedModule
 
 ### Community 22 - "devDependencies"
 
-Cohesion: 0.11
-Nodes (18): devDependencies, jsdom@^26.1.0, prettier@^3.9.10, remotion@^4.0.542, @remotion/shapes@^4.0.542, @tauri-apps/cli@^2.12.4, @testing-library/dom@^10.4.2, @testing-library/react@^16.3.3 (+10 more)
+Cohesion: 0.10
+Nodes (20): devDependencies, husky@^9.1.7, lint-staged@^17.6.0, remotion@^4.0.542, @remotion/cli@^4.0.542, @testing-library/react@^16.3.3, @types/chrome@^0.3.6, typescript@^7.0.2 (+12 more)
 
 ### Community 23 - "Overlay Html Host Module"
 
@@ -276,13 +279,13 @@ Nodes (10): readVersions(), buildDesktop(), require, resolveAppleSigningIdentity
 
 ### Community 25 - "filter_window"
 
-Cohesion: 0.36
-Nodes (7): filter_window(), filters_windows_by_layer_alpha_onscreen_and_system_apps(), PickableWindow, raw_window(), raw_windows(), RawWindow, windows_on()
+Cohesion: 0.38
+Nodes (6): filter_window(), filters_windows_by_layer_alpha_onscreen_and_system_apps(), raw_window(), raw_windows(), RawWindow, windows_on()
 
 ### Community 26 - "Popup.tsx"
 
 Cohesion: 0.10
-Nodes (39): react-dom, Page, PAGES, root, COLORS, Drag, EMPTY, MenuItem() (+31 more)
+Nodes (32): react-dom, formatReleaseDate(), openExternal(), Page, PAGES, renderInlineMarkdown(), root, UpdateChangelog() (+24 more)
 
 ### Community 27 - "Name Module"
 
@@ -296,18 +299,18 @@ Nodes (14): with, cache, cache-all-crates, components, fetch-depth, if-no-files-
 
 ### Community 29 - "Interactive Editor Canvas"
 
-Cohesion: 0.32
-Nodes (12): is_wayland(), copy_text(), hide_main(), run(), set_theme_blend(), show_home(), show_main(), theme_blend() (+4 more)
+Cohesion: 0.23
+Nodes (14): is_wayland(), copy_text(), dock_follows_visible_main_and_editor_windows(), dock_visible(), hide_main(), run(), set_theme_blend(), show_home() (+6 more)
 
 ### Community 30 - "Package Module"
 
 Cohesion: 0.12
-Nodes (15): author, description, @vitest/coverage-v8@^5.0.5, engines, node, homepage, keywords, license (+7 more)
+Nodes (15): author, description, @vitejs/plugin-react@^6.1.2, engines, node, homepage, keywords, license (+7 more)
 
 ### Community 31 - "Interactive Editor Canvas"
 
-Cohesion: 0.19
-Nodes (14): Tauri App Icon, monitor_area(), unit_scale(), apply_liquid_glass(), editor_label(), editor_windows_are_labelled_by_screenshot_id(), keep_on_screen(), move_window() (+6 more)
+Cohesion: 0.21
+Nodes (12): Tauri App Icon, apply_liquid_glass(), editor_label(), editor_windows_are_labelled_by_screenshot_id(), keep_on_screen(), move_window(), open_editor(), print() (+4 more)
 
 ### Community 32 - "CI Verification Workflow"
 
@@ -321,8 +324,8 @@ Nodes (13): APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD, APPLE_ID, APPLE_PASSW
 
 ### Community 34 - "Live Text OCR Engine"
 
-Cohesion: 0.15
-Nodes (13): dependencies, react@^19.3.1, react-dom@^19.3.1, @tauri-apps/api@^2.12.4, @tauri-apps/plugin-autostart@^2.7.0, @tauri-apps/plugin-process@^2.4.0, @tauri-apps/plugin-updater@^2.14.1, tesseract.js@^7.0.0 (+5 more)
+Cohesion: 0.12
+Nodes (17): dependencies, driver.js@^1.10.2, pdfjs-dist@^6.5.438, react@^19.3.1, react-dom@^19.3.1, @tauri-apps/api@^2.12.4, @tauri-apps/plugin-autostart@^2.7.0, @tauri-apps/plugin-process@^2.4.0 (+9 more)
 
 ### Community 35 - "Interactive Editor Canvas"
 
@@ -351,8 +354,13 @@ Nodes (11): release_ref, on, pull_request, push, workflow_call, workflow_dispatc
 
 ### Community 40 - "test/Chrome.ts"
 
-Cohesion: 0.10
-Nodes (11): vitest, ChromeMock, createChrome(), event(), installChrome(), Listener, PNG_DATA_URL, storageArea() (+3 more)
+Cohesion: 0.12
+Nodes (8): @testing-library/react, vitest, FakePointerEvent, imageBlob(), sizes, mockShortcuts, open(), platform
+
+### Community 41 - "Editor.tsx"
+
+Cohesion: 0.11
+Nodes (31): Annotation Suite, COLORS, Drag, bounds(), constrain(), distToSegment(), drawShape(), font() (+23 more)
 
 ### Community 42 - "Bumpversion Module"
 
@@ -431,8 +439,8 @@ Nodes (5): concurrency, cancel-in-progress, group, jobs, name
 
 ### Community 58 - "Editor"
 
-Cohesion: 0.06
-Nodes (70): Annotation Suite, clamp(), bounds(), constrain(), distToSegment(), drawShape(), font(), Handle (+62 more)
+Cohesion: 0.13
+Nodes (26): clamp(), Editor(), applyCrop(), autoScroll(), commit(), commitText(), copy(), copyText() (+18 more)
 
 ### Community 59 - "Changed Module"
 
@@ -499,51 +507,66 @@ Nodes (7): cmds(), lastShortcuts(), nav(), openSettings(), renderHome(), runCapt
 Cohesion: 0.53
 Nodes (4): applyTheme(), changeTheme(), onMac(), Theme
 
-### Community 81 - "white_tray_icon"
+### Community 79 - "History.tsx"
 
-Cohesion: 0.50
-Nodes (3): set_tray_icon(), white_tray_icon(), white_tray_icon_is_white_on_transparent_background()
+Cohesion: 0.16
+Nodes (24): CaptureMode, Shot, buildPdf(), canvasToPdf(), fileName(), hostOf(), jpeg, WIN_ANSI (+16 more)
 
-### Community 82 - "Updater.ts"
+### Community 81 - "test/Chrome.ts"
 
-Cohesion: 0.60
-Nodes (4): @tauri-apps/api, @tauri-apps/plugin-process, @tauri-apps/plugin-updater, useUpdater()
+Cohesion: 0.25
+Nodes (8): ChromeMock, createChrome(), event(), installChrome(), Listener, PNG_DATA_URL, storageArea(), playCaptureSound
 
-### Community 83 - "Background.test.ts"
+### Community 82 - "@tauri-apps/api"
 
-Cohesion: 0.14
-Nodes (4): listShots(), openPage(), Popup(), shots()
+Cohesion: 0.28
+Nodes (9): @tauri-apps/api, @tauri-apps/plugin-process, @tauri-apps/plugin-updater, applyEditorGlass(), loadBlend(), watchEditorGlass(), Updater, UpdateState (+1 more)
 
 ### Community 84 - "Capture.ts"
 
 Cohesion: 0.33
-Nodes (6): runCapture(), sleep(), loadAudioData(), playCaptureSound(), copyPng(), importCaptureSound()
+Nodes (5): runCapture(), sleep(), loadAudioData(), playCaptureSound(), importCaptureSound()
 
-### Community 86 - "@tauri-apps/api"
+### Community 86 - "unit/Editor.test.tsx"
 
-Cohesion: 0.90
-Nodes (3): applyEditorGlass(), loadBlend(), watchEditorGlass()
+Cohesion: 0.27
+Nodes (7): Edits, defaultBitmap, button(), canvas(), drag(), savedEdits(), status()
+
+### Community 87 - "capture_screen"
+
+Cohesion: 0.46
+Nodes (6): capture_screen(), CaptureInfo, encode_png(), encodes_a_png(), portal_capture(), store()
+
+### Community 106 - "Popup HTML Host"
+
+Cohesion: 0.67
+Nodes (3): Popup HTML Host, Extension App Icon 128px, root
+
+### Community 107 - "screen_access"
+
+Cohesion: 0.67
+Nodes (3): CGPreflightScreenCaptureAccess(), CGRequestScreenCaptureAccess(), screen_access()
 
 ## Knowledge Gaps
 
-- **26 isolated node(s):** `daguerre`, `Region`, `Window`, `Live Text OCR & Searchable PDF`, `Full Page Capture Screenshot` (+21 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 497 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **38 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **26 isolated node(s):** `Region`, `Window`, `daguerre`, `Live Text OCR & Searchable PDF`, `Full Page Capture Screenshot` (+21 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 498 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Architecture Map` connect `Interactive Editor Canvas` to `Interactive Editor Canvas`?**
-  _High betweenness centrality (0.202) - this node is a cross-community bridge._
+  _High betweenness centrality (0.201) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Editor()` (e.g. with `print()` and `redo()`) actually correct?**
   _`Editor()` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `daguerre`, `Region`, `Window` to the rest of the system?**
+- **What connects `Region`, `Window`, `daguerre` to the rest of the system?**
   _26 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `DocumentImport.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.11182795698924732 - nodes in this community are weakly interconnected._
-- **Why does `Compressed` connect `Interactive Editor Canvas` to `Popup.tsx`?**
-  _High betweenness centrality (0.123) - this node is a cross-community bridge._
+  _Cohesion score 0.12315270935960591 - nodes in this community are weakly interconnected._
+- **Why does `Compressed` connect `Interactive Editor Canvas` to `Editor.tsx`?**
+  _High betweenness centrality (0.121) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Home()` (e.g. with `loadThemeBlend()` and `loadShortcuts()`) actually correct?**
   _`Home()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Product Promo Assets` be split into smaller, more focused modules?**

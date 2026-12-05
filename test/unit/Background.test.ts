@@ -676,6 +676,90 @@ describe('all tabs', () => {
     await chrome.permissions.onAdded.emit({ origins: ['<all_urls>'] })[0];
     expect(chrome.tabs.captureVisibleTab).not.toHaveBeenCalled();
   });
+
+  test('captures the entire page of each tab when fullPage is enabled', async () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      configurable: true,
+      value: 2000,
+    });
+    await send({ type: 'capture', mode: 'tabs', tabId: 1, fullPage: true });
+    await settle();
+    expect(chrome.tabs.captureVisibleTab).toHaveBeenCalledTimes(6);
+    expect(chrome.storage.session.set).toHaveBeenCalledWith({
+      progress: {
+        mode: 'tabs',
+        value: expect.any(Number),
+        detail: 'Tab 1 of 2 (1/3) · Example',
+      },
+    });
+    expect(chrome.tabs.update).toHaveBeenLastCalledWith(1, { active: true });
+    expect(chrome.tabs.create).toHaveBeenCalledWith(
+      expect.objectContaining({ url: 'history.html' }),
+    );
+    const saved = await shots();
+    expect(saved).toHaveLength(2);
+    expect(saved.every((s) => s.mode === 'tabs' && s.height === 2000)).toBe(
+      true,
+    );
+  });
+
+  test('honors stored allTabsFullPage from context menu and permission grant', async () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      configurable: true,
+      value: 2000,
+    });
+    await chrome.storage.local.set({ allTabsFullPage: true });
+    chrome.contextMenus.onClicked.emit({ menuItemId: 'tabs' }, tabs[0]);
+    await settle();
+    expect(chrome.tabs.captureVisibleTab).toHaveBeenCalledTimes(6);
+
+    chrome.tabs.captureVisibleTab.mockClear();
+    chrome.storage.session.remove.mockClear();
+    await chrome.storage.session.set({ pendingAllTabs: true });
+    await chrome.permissions.onAdded.emit({ origins: ['<all_urls>'] })[0];
+    await settle();
+    expect(chrome.tabs.captureVisibleTab).toHaveBeenCalledTimes(6);
+  });
+
+  test('falls back to visible capture when a tab cannot be scrolled during full-page all-tabs capture', async () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      configurable: true,
+      value: 2000,
+    });
+    const origExecute = chrome.scripting.executeScript.getMockImplementation()!;
+    chrome.scripting.executeScript.mockImplementation(async (arg: any) => {
+      if (arg.target?.tabId === 4) throw new Error('Cannot access page');
+      return origExecute(arg);
+    });
+    await send({ type: 'capture', mode: 'tabs', tabId: 1, fullPage: true });
+    await settle();
+    const saved = await shots();
+    expect(saved).toHaveLength(2);
+    expect(saved.map((s) => s.height).sort((a, b) => a - b)).toEqual([
+      768, 2000,
+    ]);
+    expect(lastError()).toBeUndefined();
+    expect(chrome.tabs.create).toHaveBeenCalledWith(
+      expect.objectContaining({ url: 'history.html' }),
+    );
+  });
+
+  test('cancelling mid-scroll during full-page all-tabs capture restores tab and scroll position', async () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      configurable: true,
+      value: 2000,
+    });
+    window.scrollTo(0, 120);
+    await send({ type: 'capture', mode: 'tabs', tabId: 1, fullPage: true });
+    await settle(() => chrome.tabs.captureVisibleTab.mock.calls.length > 0);
+    await send({ type: 'cancel' });
+    await settle();
+    expect(lastError()).toBeUndefined();
+    expect(badgeTexts().at(-1)).toBe('');
+    expect(scrollY).toBe(120);
+    expect(chrome.tabs.update).toHaveBeenLastCalledWith(1, { active: true });
+    expect(await shots()).toEqual([]);
+  });
 });
 
 describe('capture sound', () => {

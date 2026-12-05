@@ -60,6 +60,7 @@ function openPage(url: string) {
 
 export function Popup() {
   const [delay, setDelay] = useState(0);
+  const [allTabsFullPage, setAllTabsFullPage] = useState(false);
   const [shots, setShots] = useState<Shot[]>([]);
   const [error, setError] = useState<string>();
   const [shortcuts, setShortcuts] = useState<Record<string, string>>({});
@@ -78,9 +79,10 @@ export function Popup() {
       void chrome.storage.session.remove('lastError');
       void chrome.action.setBadgeText({ text: '' });
     };
-    void chrome.storage.local
-      .get('delay')
-      .then((r) => setDelay(Number(r.delay) || 0));
+    void chrome.storage.local.get(['delay', 'allTabsFullPage']).then((r) => {
+      setDelay(Number(r.delay) || 0);
+      setAllTabsFullPage(Boolean(r.allTabsFullPage));
+    });
     void chrome.storage.session.get(['lastError', 'progress']).then((r) => {
       if (r.lastError) showError(r.lastError);
       if (r.progress) setProgress(r.progress as Progress);
@@ -152,7 +154,15 @@ export function Popup() {
     await chrome.runtime.sendMessage(
       copySelection
         ? { type: 'copy-selection', tabId: tab.id }
-        : { type: 'capture', mode, tabId: tab.id, delay },
+        : mode === 'tabs'
+          ? {
+              type: 'capture',
+              mode,
+              tabId: tab.id,
+              delay,
+              fullPage: allTabsFullPage,
+            }
+          : { type: 'capture', mode, tabId: tab.id, delay },
     );
     // Long captures keep the popup open as a progress dialog; it isn't part of the screenshot.
     const longRunning = mode === 'tabs' || (mode === 'full' && !delay);
@@ -216,6 +226,11 @@ export function Popup() {
   function changeDelay(value: number) {
     setDelay(value);
     void chrome.storage.local.set({ delay: value });
+  }
+
+  function changeAllTabsFullPage(value: boolean) {
+    setAllTabsFullPage(value);
+    void chrome.storage.local.set({ allTabsFullPage: value });
   }
 
   return (
@@ -289,6 +304,26 @@ export function Popup() {
       </div>
       <p className='field-hint' id='delay-hint'>
         Applies to visible area and entire page, so you can open menus first.
+      </p>
+
+      <div className='field'>
+        <label className='field-label' htmlFor='all-tabs-full'>
+          <Icon name='full' size={15} />
+          Entire page for all tabs
+        </label>
+        <input
+          id='all-tabs-full'
+          type='checkbox'
+          role='switch'
+          className='switch'
+          checked={allTabsFullPage}
+          aria-describedby='all-tabs-full-hint'
+          onChange={(e) => changeAllTabsFullPage(e.target.checked)}
+        />
+      </div>
+      <p className='field-hint' id='all-tabs-full-hint'>
+        Scrolls and stitches each tab instead of capturing only the visible
+        area.
       </p>
 
       <button

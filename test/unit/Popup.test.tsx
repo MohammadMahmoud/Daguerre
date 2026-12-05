@@ -49,7 +49,9 @@ test('shows the copy shortcut and explains that the selection stays in History',
 
 test('only a trusted prepare-copy message closes the popup', async () => {
   render(<Popup />);
-  expect(screen.queryByRole('switch')).toBeNull();
+  expect(
+    screen.queryByRole('switch', { name: 'Copy after capture' }),
+  ).toBeNull();
   act(() => {
     chrome.runtime.onMessage.emit(
       { type: 'prepare-copy', target: 'popup' },
@@ -155,9 +157,29 @@ test('All tabs asks for site access first', async () => {
   });
   expect(await screen.findByText('Capturing all tabs')).toBeTruthy();
   expect(chrome.runtime.sendMessage).toHaveBeenCalledWith(
-    expect.objectContaining({ mode: 'tabs' }),
+    expect.objectContaining({ mode: 'tabs', fullPage: false }),
   );
   expect(session().data.pendingAllTabs).toBeUndefined();
+});
+
+test('remembers the entire-page all-tabs toggle and sends fullPage when enabled', async () => {
+  await chrome.storage.local.set({ allTabsFullPage: true });
+  render(<Popup />);
+  const toggle = (await screen.findByRole('switch', {
+    name: 'Entire page for all tabs',
+  })) as HTMLInputElement;
+  await waitFor(() => expect(toggle.checked).toBe(true));
+  fireEvent.click(toggle);
+  expect(toggle.checked).toBe(false);
+  expect(chrome.storage.local.data.allTabsFullPage).toBe(false);
+  fireEvent.click(toggle);
+  expect(toggle.checked).toBe(true);
+  expect(chrome.storage.local.data.allTabsFullPage).toBe(true);
+  fireEvent.click(tile(/All tabs/));
+  expect(await screen.findByText('Capturing all tabs')).toBeTruthy();
+  expect(chrome.runtime.sendMessage).toHaveBeenCalledWith(
+    expect.objectContaining({ mode: 'tabs', fullPage: true }),
+  );
 });
 
 test('explains when site access is declined', async () => {

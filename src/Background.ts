@@ -84,10 +84,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return;
   }
   const delay = Math.min(Math.max(Math.floor(Number(msg.delay)) || 0, 0), 10);
+  const fullPage = typeof msg.fullPage === 'boolean' ? msg.fullPage : undefined;
   chrome.tabs.get(msg.tabId).then(
     (tab) => {
       sendResponse(true);
-      void capture(mode, tab, delay, copySelection);
+      void capture(mode, tab, delay, copySelection, fullPage);
     },
     () => sendResponse(false),
   );
@@ -157,6 +158,7 @@ async function capture(
   tab: chrome.tabs.Tab,
   delay: number,
   copySelection = false,
+  fullPage?: boolean,
 ) {
   if (busy || tab.id === undefined) return;
   busy = true;
@@ -170,9 +172,14 @@ async function capture(
           'To capture all tabs, open Daguerre and choose “All tabs” once to allow access.',
         );
       }
+      const allTabsFullPage =
+        fullPage ??
+        Boolean(
+          (await chrome.storage.local.get('allTabsFullPage')).allTabsFullPage,
+        );
       await report(mode, 0, 'Starting…');
       await showDialog(tab.windowId);
-      await captureAllTabs(tab.windowId);
+      await captureAllTabs(tab.windowId, allTabsFullPage);
       void playCaptureSound();
       await chrome.tabs.create({
         url: 'history.html',
@@ -280,7 +287,15 @@ async function grab(windowId: number) {
   return (await fetch(dataUrl)).blob();
 }
 
-async function captureFullPage(tab: chrome.tabs.Tab, area?: Area) {
+async function captureFullPage(
+  tab: chrome.tabs.Tab,
+  area?: Area,
+  onProgress?: (
+    fraction: number,
+    section: number,
+    total: number,
+  ) => Promise<void>,
+) {
   const mode = area ? 'selection' : 'full';
   const target = { tabId: tab.id! };
   if (area) {
@@ -293,7 +308,14 @@ async function captureFullPage(tab: chrome.tabs.Tab, area?: Area) {
     // Hiding the scrollbar would shift the layout under a selection made with it visible.
     args: [!area],
   });
-  if (!page) throw new Error('Could not measure the page.');
+  if (
+    !page ||
+    page.height <= 0 ||
+    page.viewHeight <= 0 ||
+    page.viewWidth <= 0
+  ) {
+    throw new Error('Could not measure the page.');
+  }
   let canvas: OffscreenCanvas | undefined;
   let ctx: OffscreenCanvasRenderingContext2D | undefined;
   let scale = 1;
@@ -313,11 +335,17 @@ async function captureFullPage(tab: chrome.tabs.Tab, area?: Area) {
         args: [desiredY, y > from, area?.scrollX ?? 0],
       });
       const total = Math.max(1, Math.ceil((to - from) / step));
-      await report(
-        mode,
-        (y - from) / (to - from),
-        `Capturing section ${Math.min(total, Math.floor((y - from) / step) + 1)} of ${total}`,
-      );
+      const section = Math.min(total, Math.floor((y - from) / step) + 1);
+      const fraction = (y - from) / (to - from);
+      if (onProgress) {
+        await onProgress(fraction, section, total);
+      } else {
+        await report(
+          mode,
+          fraction,
+          `Capturing section ${section} of ${total}`,
+        );
+      }
       const bmp = await createImageBitmap(await grab(tab.windowId));
       if (!canvas || !ctx) {
         scale = bmp.width / page.viewWidth;
@@ -423,7 +451,7 @@ async function captureSelection(tab: chrome.tabs.Tab) {
   return canvas.convertToBlob({ type: 'image/png' });
 }
 
-async function captureAllTabs(windowId: number) {
+async function captureAllTabs(windowId: number, fullPage = false) {
   const tabs = (await chrome.tabs.query({ windowId })).filter(
     (t) => t.id !== undefined && !!t.url && !RESTRICTED.test(t.url),
   );
@@ -439,8 +467,30 @@ async function captureAllTabs(windowId: number) {
       );
       await chrome.tabs.update(t.id!, { active: true });
       const loaded = await waitForTab(t.id!);
-      await addShot(await grab(windowId), {
-        title: loaded.title || 'Untitled',
+      const title = loaded.title || 'Untitled';
+      let blob: Blob;
+      if (fullPage) {
+        try {
+          blob = await captureFullPage(
+            loaded,
+            undefined,
+            (fraction, section, total) =>
+              report(
+                'tabs',
+                (i + fraction) / tabs.length,
+                `Tab ${i + 1} of ${tabs.length} (${section}/${total}) · ${title}`,
+              ),
+          );
+        } catch (err) {
+          /** Cancellation aborts the whole batch; non-scriptable pages fall back to visible capture. */
+          if (cancelled) throw err;
+          blob = await grab(windowId);
+        }
+      } else {
+        blob = await grab(windowId);
+      }
+      await addShot(blob, {
+        title,
         url: loaded.url ?? '',
         mode: 'tabs',
       });

@@ -905,6 +905,10 @@ hr {
   font-size: 13px;
 }
 
+label.field-label {
+  cursor: pointer;
+}
+
 .field-hint {
   margin-top: -8px;
   color: var(--muted);
