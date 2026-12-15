@@ -2,7 +2,7 @@
 
 ## Corpus Check
 
-- 136 files · ~114,751 words
+- 136 files · ~114,753 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 35 file(s) not represented in the graph (top: .toml 24, (none) 7, .plist 1)
 
@@ -14,7 +14,7 @@
 
 ## Graph Freshness
 
-- Built from commit: `19937ab8`
+- Built from commit: `05c4635e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -116,16 +116,16 @@
 
 ## Surprising Connections (you probably didn't know these)
 
-- `Desktop History Screenshot` --references--> `root` [INFERRED]
-  store/desktop/3-history.png → src/History.tsx
-- `Extension History Screenshot` --references--> `root` [INFERRED]
-  store/screenshots/5-history.png → src/History.tsx
+- `Live Text OCR & Searchable PDF` --implements--> `OcrService` [INFERRED]
+  README.md → src/lib/OcrService.ts
 - `Capture Engine` --implements--> `CapturePage()` [INFERRED]
   README.md → src/desktop/CapturePage.tsx
 - `Desktop Capture Screenshot` --references--> `CapturePage()` [INFERRED]
   store/desktop/1-capture.png → src/desktop/CapturePage.tsx
-- `Live Text OCR & Searchable PDF` --implements--> `OcrService` [INFERRED]
-  README.md → src/lib/OcrService.ts
+- `Annotation Suite` --implements--> `bounds()` [INFERRED]
+  README.md → src/editor/Draw.ts
+- `Annotation Screenshot` --references--> `bounds()` [INFERRED]
+  store/screenshots/1-annotate.png → src/editor/Draw.ts
 
 ## Import Cycles
 
@@ -489,7 +489,7 @@ Nodes (7): Edits, defaultBitmap, button(), canvas(), drag(), savedEdits(), statu
 
 ## Knowledge Gaps
 
-- **26 isolated node(s):** `Region`, `Window`, `daguerre`, `Extension App Icon 128px`, `Live Text OCR & Searchable PDF` (+21 more)
+- **26 isolated node(s):** `daguerre`, `Region`, `Window`, `Live Text OCR & Searchable PDF`, `Full Page Capture Screenshot` (+21 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 503 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **31 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -498,15 +498,15 @@ Nodes (7): Edits, defaultBitmap, button(), canvas(), drag(), savedEdits(), statu
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Architecture Map` connect `Interactive Editor Canvas` to `Interactive Editor Canvas`?**
-  _High betweenness centrality (0.213) - this node is a cross-community bridge._
+  _High betweenness centrality (0.177) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Editor()` (e.g. with `print()` and `redo()`) actually correct?**
   _`Editor()` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Region`, `Window`, `daguerre` to the rest of the system?**
+- **What connects `daguerre`, `Region`, `Window` to the rest of the system?**
   _26 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `DocumentImport.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.11954022988505747 - nodes in this community are weakly interconnected._
 - **Why does `Compressed` connect `Interactive Editor Canvas` to `Editor.tsx`?**
-  _High betweenness centrality (0.119) - this node is a cross-community bridge._
+  _High betweenness centrality (0.115) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Home()` (e.g. with `loadThemeBlend()` and `loadShortcuts()`) actually correct?**
   _`Home()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Product Promo Assets` be split into smaller, more focused modules?**
