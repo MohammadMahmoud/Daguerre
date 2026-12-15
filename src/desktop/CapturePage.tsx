@@ -1,7 +1,7 @@
-import { useEffect, useId, useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import type { Shot } from '../lib/Db';
 import type { Action } from '../platform/Desktop';
-import { Icon, MODE_LABEL, type IconName } from '../Ui';
+import { Icon, MODE_LABEL, useThumbUrls, type IconName } from '../Ui';
 import { formatShortcut, type Shortcuts } from './Shortcuts';
 
 const MODES: {
@@ -71,14 +71,7 @@ export function CapturePage({
 }) {
   const id = useId();
   const recent = useMemo(() => shots.slice(0, RECENT), [shots]);
-  const thumbs = useMemo(
-    () => new Map(recent.map((s) => [s.id, URL.createObjectURL(s.thumb)])),
-    [recent],
-  );
-  useEffect(
-    () => () => thumbs.forEach((url) => URL.revokeObjectURL(url)),
-    [thumbs],
-  );
+  const [thumbs, recoverThumb] = useThumbUrls(recent);
 
   const kbd = (action: Action) =>
     !wayland && shortcuts[action] ? (
@@ -202,7 +195,14 @@ export function CapturePage({
                   onClick={() => onOpen(s.id)}
                   aria-label={`Edit ${s.title}`}
                 >
-                  <img src={thumbs.get(s.id)} alt='' />
+                  {thumbs.get(s.id) && (
+                    <img
+                      src={thumbs.get(s.id)}
+                      alt=''
+                      decoding='async'
+                      onError={() => recoverThumb(s)}
+                    />
+                  )}
                 </button>
                 <div className='shot-meta'>
                   <span className='shot-title truncate' title={s.title}>

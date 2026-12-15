@@ -13,6 +13,7 @@ import {
   SUPPORT_LABEL,
   SUPPORT_TEXT,
   SUPPORT_URL,
+  useThumbUrls,
   type IconName,
 } from './Ui';
 
@@ -67,10 +68,7 @@ export function Popup() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const errorRef = useRef<string>(undefined);
   const recent = useMemo(() => shots.slice(0, 3), [shots]);
-  const thumbs = useMemo(
-    () => new Map(recent.map((s) => [s.id, URL.createObjectURL(s.thumb)])),
-    [recent],
-  );
+  const [thumbs, recoverThumb] = useThumbUrls(recent);
 
   useEffect(() => {
     const showError = (message: unknown) => {
@@ -372,7 +370,14 @@ export function Popup() {
                 onClick={() => openPage(`editor.html?id=${s.id}`)}
                 title={s.title}
               >
-                <img src={thumbs.get(s.id)} alt={`Open ${s.title}`} />
+                {thumbs.get(s.id) && (
+                  <img
+                    src={thumbs.get(s.id)}
+                    alt={`Open ${s.title}`}
+                    decoding='async'
+                    onError={() => recoverThumb(s)}
+                  />
+                )}
               </button>
             ))}
           </div>

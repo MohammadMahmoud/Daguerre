@@ -4,6 +4,12 @@ All notable changes to Daguerre are listed here. The format follows [Keep a Chan
 
 New releases synchronize the desktop app and browser extension under one `vX.Y.Z` tag. `pnpm publish:release` turns the `## [Unreleased]` section below into `## [vX.Y.Z] - YYYY-MM-DD` (or generates Added, Fixed and Changed entries from commit messages), bumps version files locally as you, commits and tags `vX.Y.Z`, and pushes atomically to trigger Release CI, which uses that changelog section verbatim as the GitHub Release body. Earlier product-specific Desktop and Extension sections remain unchanged as historical records.
 
+## [Unreleased]
+
+### Fixed
+
+- Both: fixed intermittent black or blank screenshot thumbnails in History, Popup, and Capture recent views by clamping thumbnail crop bounds, using CPU-backed canvas rendering with DOM image-decode fallbacks for hidden macOS `WKWebView` captures and tall full-page screenshots, preserving transparency as PNG instead of black-backed JPEG, stabilizing `blob:` thumbnail URLs across window focus reloads without lazy-load deferral or excessive GPU layer promotion, and automatically repairing previously stored blank thumbnails from the full screenshot.
+
 ## [v1.1.5] - 2026-12-05
 
 ### Added

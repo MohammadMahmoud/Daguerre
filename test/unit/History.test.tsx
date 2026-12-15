@@ -485,3 +485,88 @@ test('supports handleDrop=false and external refreshKey reloads with filter rese
     screen.getByRole('radio', { name: 'All' }).getAttribute('aria-checked'),
   ).toBe('true');
 });
+
+test('keeps stable thumbnail URLs across focus reloads and revokes only removed or unmounted shots', async () => {
+  const { today, yesterday } = await seed();
+  const revokeSpy = vi.spyOn(URL, 'revokeObjectURL');
+  const { unmount } = render(<History />);
+  await screen.findByText('Today');
+
+  const pricingImg = () =>
+    within(card('Pricing page')).getByRole('presentation') as HTMLImageElement;
+  const docsImg = () =>
+    within(card('Docs')).getByRole('presentation') as HTMLImageElement;
+
+  const initialPricingSrc = pricingImg().getAttribute('src');
+  const initialDocsSrc = docsImg().getAttribute('src');
+  expect(initialPricingSrc).toMatch(/^blob:/);
+  expect(initialDocsSrc).toMatch(/^blob:/);
+  expect(revokeSpy).not.toHaveBeenCalled();
+
+  await act(async () => {
+    dispatchEvent(new Event('focus'));
+  });
+  await waitFor(() =>
+    expect(pricingImg().getAttribute('src')).toBe(initialPricingSrc),
+  );
+  expect(revokeSpy).not.toHaveBeenCalled();
+
+  fireEvent.click(within(card('Docs')).getByRole('button', { name: 'Delete' }));
+  await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(2));
+  expect(revokeSpy).toHaveBeenCalledWith(initialDocsSrc);
+  expect(pricingImg().getAttribute('src')).toBe(initialPricingSrc);
+  expect(today).not.toBe(yesterday);
+
+  unmount();
+  expect(revokeSpy).toHaveBeenCalledWith(initialPricingSrc);
+});
+
+test('automatically heals empty stored thumbnails from shot.blob in History', async () => {
+  const id = await addShot(imageBlob(800, 600), {
+    title: 'Broken thumb',
+    url: 'https://example.com',
+    mode: 'visible',
+  });
+  const stored = (await getShot(id))!;
+  await putShots([{ ...stored, thumb: new Blob([], { type: 'image/jpeg' }) }]);
+
+  render(<History />);
+  const link = await screen.findByRole('link', { name: 'Edit Broken thumb' });
+  const thumbImg = (await within(link.closest('article')!).findByRole(
+    'presentation',
+  )) as HTMLImageElement;
+
+  await waitFor(async () => {
+    const repaired = await getShot(id);
+    expect(repaired?.thumb.size).toBeGreaterThan(0);
+    expect(thumbImg.getAttribute('src')).toMatch(/^blob:/);
+  });
+});
+
+test('falls back to inline data URL once when a History thumbnail img fires onError', async () => {
+  const id = await addShot(imageBlob(800, 600), {
+    title: 'Error recovery',
+    url: 'https://example.com',
+    mode: 'visible',
+  });
+
+  render(<History />);
+  await screen.findByText('Today');
+  const img = within(card('Error recovery')).getByRole(
+    'presentation',
+  ) as HTMLImageElement;
+  expect(img.getAttribute('src')).toMatch(/^blob:/);
+
+  fireEvent.error(img);
+  await waitFor(() =>
+    expect(img.getAttribute('src')).toMatch(/^data:image\/(jpeg|png);base64,/),
+  );
+  const recoveredSrc = img.getAttribute('src');
+
+  // A second error on the same shot version does not loop regeneration.
+  const putSpy = vi.spyOn(globalThis.URL, 'createObjectURL');
+  fireEvent.error(img);
+  expect(img.getAttribute('src')).toBe(recoveredSrc);
+  expect(putSpy).not.toHaveBeenCalled();
+  expect(id).toBeTruthy();
+});

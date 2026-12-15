@@ -32,7 +32,15 @@ import {
   hostOf,
 } from './lib/Export';
 import './Styles.css';
-import { ConfirmDialog, Icon, Logo, MODE_LABEL, Toast, useToast } from './Ui';
+import {
+  ConfirmDialog,
+  Icon,
+  Logo,
+  MODE_LABEL,
+  Toast,
+  useThumbUrls,
+  useToast,
+} from './Ui';
 
 function hasDraggedFiles(dt: DataTransfer | null) {
   if (!dt) return false;
@@ -127,6 +135,7 @@ export function History({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const dragDepthRef = useRef(0);
   const uploadingRef = useRef(false);
+  const loadSeqRef = useRef(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [shots, setShots] = useState<Shot[]>();
   const [query, setQuery] = useState('');
@@ -151,8 +160,14 @@ export function History({
   }, [embedded]);
 
   const load = useCallback(async () => {
-    setShots(await listShots());
-    setUsage((await navigator.storage.estimate()).usage);
+    const seq = ++loadSeqRef.current;
+    const [nextShots, estimate] = await Promise.all([
+      listShots(),
+      navigator.storage.estimate(),
+    ]);
+    if (seq !== loadSeqRef.current) return;
+    setShots(nextShots);
+    setUsage(estimate.usage);
   }, []);
 
   useEffect(() => {
@@ -175,14 +190,7 @@ export function History({
     void load();
   }, [refreshKey, load]);
 
-  const thumbs = useMemo(
-    () => new Map(shots?.map((s) => [s.id, URL.createObjectURL(s.thumb)])),
-    [shots],
-  );
-  useEffect(
-    () => () => thumbs.forEach((url) => URL.revokeObjectURL(url)),
-    [thumbs],
-  );
+  const [thumbs, recoverThumb] = useThumbUrls(shots);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -534,7 +542,14 @@ export function History({
                     aria-label={`Edit ${s.title}`}
                     {...openProps(s.id)}
                   >
-                    <img src={thumbs.get(s.id)} alt='' loading='lazy' />
+                    {thumbs.get(s.id) && (
+                      <img
+                        src={thumbs.get(s.id)}
+                        alt=''
+                        decoding='async'
+                        onError={() => recoverThumb(s)}
+                      />
+                    )}
                   </a>
                   <label className='card-check'>
                     <input

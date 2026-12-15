@@ -1,12 +1,19 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
-import type { CaptureMode } from './lib/Db';
+import {
+  makeThumb,
+  putShots,
+  repairThumbIfNeeded,
+  type CaptureMode,
+  type Shot,
+} from './lib/Db';
 
 // Static, trusted SVG markup (24×24, stroked).
 const ICONS = {
@@ -357,4 +364,150 @@ export function Tooltip({
         )}
     </div>
   );
+}
+
+interface ThumbEntry {
+  key: string;
+  url: string;
+  owned: boolean;
+}
+
+const THUMB_CHECK_BYTE_LIMIT = 16_384;
+
+async function blobToDataUrl(blob: Blob): Promise<string> {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  const chunkSize = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return `data:${blob.type || 'image/png'};base64,${btoa(binary)}`;
+}
+
+function toUrlMap(cache: Map<string, ThumbEntry>) {
+  return new Map(Array.from(cache, ([id, entry]) => [id, entry.url]));
+}
+
+/**
+ * Maintains stable `blob:` URLs across renders, repairs corrupted stored thumbnails in the
+ * background, and falls back to an inline `data:` URL when an image element fails to load.
+ */
+export function useThumbUrls(shots: Shot[] | undefined) {
+  const cacheRef = useRef(new Map<string, ThumbEntry>());
+  const checkedRef = useRef(new Set<string>());
+  const retriedRef = useRef(new Set<string>());
+  const mountedRef = useRef(true);
+  const [urls, setUrls] = useState<Map<string, string>>(() => new Map());
+
+  useEffect(() => {
+    mountedRef.current = true;
+    const cache = cacheRef.current;
+    return () => {
+      mountedRef.current = false;
+      for (const entry of cache.values()) {
+        if (entry.owned) URL.revokeObjectURL(entry.url);
+      }
+      cache.clear();
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    const cache = cacheRef.current;
+    const list = shots ?? [];
+    const activeIds = new Set<string>();
+    let changed = false;
+
+    for (const s of list) {
+      activeIds.add(s.id);
+      const key = `${s.updatedAt}:${s.thumb.size}:${s.thumb.type}`;
+      const cur = cache.get(s.id);
+      if (
+        cur &&
+        (cur.key === key ||
+          (!cur.owned && cur.key.startsWith(`${s.updatedAt}:`)))
+      ) {
+        continue;
+      }
+      if (cur?.owned) URL.revokeObjectURL(cur.url);
+      cache.set(s.id, {
+        key,
+        url: URL.createObjectURL(s.thumb),
+        owned: true,
+      });
+      changed = true;
+    }
+
+    for (const [id, entry] of cache) {
+      if (activeIds.has(id)) continue;
+      if (entry.owned) URL.revokeObjectURL(entry.url);
+      cache.delete(id);
+      changed = true;
+    }
+
+    if (changed) setUrls(toUrlMap(cache));
+  }, [shots]);
+
+  useEffect(() => {
+    let active = true;
+    const candidates = (shots ?? []).filter((s) => {
+      const checkKey = `${s.id}:${s.updatedAt}`;
+      if (checkedRef.current.has(checkKey)) return false;
+      return (
+        s.thumb.size === 0 ||
+        ((!s.thumb.type || s.thumb.type === 'image/jpeg') &&
+          s.thumb.size < THUMB_CHECK_BYTE_LIMIT)
+      );
+    });
+    if (candidates.length === 0) return;
+
+    for (const s of candidates) {
+      checkedRef.current.add(`${s.id}:${s.updatedAt}`);
+      void repairThumbIfNeeded(s)
+        .then((repaired) => {
+          if (!repaired || !active || !mountedRef.current) return;
+          const cache = cacheRef.current;
+          const cur = cache.get(s.id);
+          if (!cur) return;
+          if (!cur.owned && cur.key.startsWith(`${repaired.updatedAt}:`))
+            return;
+          if (cur.owned) URL.revokeObjectURL(cur.url);
+          cache.set(s.id, {
+            key: `${repaired.updatedAt}:${repaired.thumb.size}:${repaired.thumb.type}`,
+            url: URL.createObjectURL(repaired.thumb),
+            owned: true,
+          });
+          setUrls(toUrlMap(cache));
+        })
+        .catch(() => undefined);
+    }
+
+    return () => {
+      active = false;
+    };
+  }, [shots]);
+
+  const recoverThumb = useCallback((shot: Shot) => {
+    const retryKey = `${shot.id}:${shot.updatedAt}`;
+    if (retriedRef.current.has(retryKey)) return;
+    retriedRef.current.add(retryKey);
+    void (async () => {
+      const { thumb, width, height } = await makeThumb(shot.blob);
+      await putShots([{ ...shot, thumb, width, height }]).catch(
+        () => undefined,
+      );
+      const dataUrl = await blobToDataUrl(thumb);
+      const cache = cacheRef.current;
+      if (!mountedRef.current || !cache.has(shot.id)) return;
+      const cur = cache.get(shot.id);
+      if (cur?.owned) URL.revokeObjectURL(cur.url);
+      cache.set(shot.id, {
+        key: `${shot.updatedAt}:${thumb.size}:${thumb.type}`,
+        url: dataUrl,
+        owned: false,
+      });
+      setUrls(toUrlMap(cache));
+    })().catch(() => undefined);
+  }, []);
+
+  return [urls, recoverThumb] as const;
 }
